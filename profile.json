@@ -1,0 +1,102 @@
+{
+  "name": "Sidharth T",
+  "headline": "Junior / Full-Stack Software Engineer (Node.js · NestJS · React · MongoDB · SQL)",
+  "email": "sidhartht.online@gmail.com",
+  "phone": "+91 (Available upon request)",
+  "location": "India (Open to Remote / Relocation)",
+  "portfolio": "https://sidhartht.online",
+  "linkedin": "https://linkedin.com/in/imsidharth-techexpert",
+  "github": "https://github.com/SidharthT-TechExpert",
+  "targetRoles": [
+    "Junior Software Engineer",
+    "Associate Software Engineer",
+    "Junior Full-Stack Developer",
+    "Junior Backend Developer",
+    "Software Engineer",
+    "Full-Stack Developer",
+    "Node.js Developer"
+  ],
+  "coreKeywords": [
+    "Node.js",
+    "NestJS",
+    "Express.js",
+    "React",
+    "MongoDB",
+    "SQL",
+    "PostgreSQL",
+    "MySQL",
+    "TypeScript",
+    "JavaScript",
+    "REST API",
+    "WebSockets",
+    "Socket.io",
+    "Redis",
+    "Groq AI",
+    "Cloudflare R2",
+    "AWS",
+    "GCP",
+    "JWT",
+    "RBAC",
+    "Tailwind CSS",
+    "Git"
+  ],
+  "summary": "Full-Stack Software Engineer with strong hands-on expertise building production-ready applications, secure backend APIs, and real-time platforms using Node.js, NestJS, React, MongoDB, and SQL. Experienced in implementing security-first architectures (JWT rotation, RBAC, SSRF defense, Helmet CSP), idempotent payment workflows (Razorpay), and AI endpoints (Groq Whisper & Llama). Fast learner with a high-velocity GitHub track record across 45+ repositories.",
+  "skills": {
+    "Backend Engineering": ["Node.js", "NestJS", "Express.js", "RESTful APIs", "WebSocket / Socket.io", "Clean Architecture", "Microservices"],
+    "Frontend Development": ["React", "Angular", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "HTML5/CSS3", "Responsive UI"],
+    "Databases & Caching": ["MongoDB", "Mongoose ODM", "SQL", "PostgreSQL", "MySQL", "Redis Caching", "Firebase"],
+    "Security & Auth": ["JWT Rotation with Reuse Detection", "Argon2 Hashing", "Role-Based Access Control (RBAC)", "CSP / HSTS", "SSRF Protection"],
+    "AI & Cloud Storage": ["Groq API (Whisper v3, Llama 3.3)", "Cloudflare R2 Pre-signed URLs", "AWS EC2", "GCP", "Railway", "Vercel"],
+    "Payments & DevOps": ["Razorpay Gateway (Idempotency & Webhooks)", "Nodemailer SMTP", "Git", "GitHub Actions", "Docker", "Postman"]
+  },
+  "projects": [
+    {
+      "title": "Speak & Shine — AI-Powered Communication Platform",
+      "tagline": "Real-Time AI-Driven English Coaching & Interactive Video Rooms",
+      "techStack": ["Node.js", "React", "MongoDB", "Redis", "Socket.io", "Groq AI (Whisper/Llama)", "Cloudflare R2"],
+      "liveUrl": "https://speak-shine.sidhartht.online",
+      "githubUrl": "https://github.com/SidharthT-TechExpert/Speak-Shine-",
+      "bulletPoints": [
+        "Built an interactive conversational platform with real-time WebSocket communication and Redis session caching for low-latency interactions.",
+        "Integrated Groq AI endpoints (Whisper Large v3 and Llama) to deliver instant analysis on spoken fluency, grammar, and pronunciation.",
+        "Engineered strict security posture: JWT rotation with refresh token reuse detection, 4-tier RBAC, full CSP/HSTS headers, and SSRF-protected media fetches.",
+        "Created high-throughput daily video upload pipeline with Cloudflare R2 object storage and magic-byte file validation."
+      ]
+    },
+    {
+      "title": "QuickBite — Smart Restaurant & Dining Management Engine",
+      "tagline": "Unified 4-Tier Dining & Real-Time Restaurant Management",
+      "techStack": ["Node.js", "Express.js", "Angular", "TypeScript", "MongoDB", "Razorpay", "Nodemailer", "Render"],
+      "liveUrl": "https://sidhartht.online",
+      "githubUrl": "https://github.com/SidharthT-TechExpert",
+      "bulletPoints": [
+        "Architected an enterprise-grade 4-tier restaurant engine connecting diners, floor staff, kitchen, and management in real time.",
+        "Engineered live Kitchen Display System (KDS) queues and table-booking engine using WebSockets, reducing wait times and synchronization lag.",
+        "Built multi-branch floor plan configurations, inventory management, and role-based access control (RBAC) for supervisory oversight.",
+        "Implemented end-to-end automated billing workflows integrated with Razorpay gateway, signature validation, and automated thermal receipt generation."
+      ]
+    },
+    {
+      "title": "Electro — Full-Stack E-Commerce Platform",
+      "tagline": "Multi-Variant E-Commerce Engine & Order Lifecycle System",
+      "techStack": ["Node.js", "Express.js", "MongoDB", "SQL", "Redis", "Tailwind CSS", "Razorpay", "GCP"],
+      "liveUrl": "https://electro.sidhartht.online",
+      "githubUrl": "https://github.com/SidharthT-TechExpert/Electro.V2",
+      "bulletPoints": [
+        "Engineered production e-commerce platform with multi-variant catalog, 15-minute inventory stock reservation, and race condition prevention.",
+        "Integrated Razorpay payment gateway with automated webhook verification, idempotent order processing, and automated refund lifecycle.",
+        "Implemented dynamic coupon engine with proportional refund calculation, digital wallet referral credits, and automated PDF/Excel sales reports."
+      ]
+    },
+    {
+      "title": "Attendance Tracker — Institutional Management System",
+      "tagline": "Role-Based Attendance & Session Monitoring Web Application",
+      "techStack": ["Node.js", "Express.js", "Firebase", "SQL", "Bootstrap", "JavaScript"],
+      "githubUrl": "https://github.com/SidharthT-TechExpert/attendance-trackers",
+      "bulletPoints": [
+        "Created an institutional attendance system with strict three-tier RBAC (Admin, Teacher, Student) and automated absence alerting.",
+        "Implemented real-time synchronization and exportable performance metrics for classroom analytics."
+      ]
+    }
+  ]
+}

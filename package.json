@@ -1,0 +1,18 @@
+{
+  "name": "job-copilot-matcher",
+  "version": "2.1.0",
+  "description": "Autonomous AI job scraping, ATS scoring, Chrome auto-filler, Kerala & India startup focus, PDF generator & CRM",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dashboard": "cmd /c start output/dashboard.html",
+    "serve": "node server.js",
+    "autofill": "node lib/autofill.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "puppeteer-core": "^24.4.0"
+  },
+  "author": "Sidharth T",
+  "license": "MIT"
+}
