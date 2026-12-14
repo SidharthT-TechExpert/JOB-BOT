@@ -179,7 +179,7 @@
     },
     {
       "title": "Electro — Full-Stack E-Commerce & Payment Platform",
-      "tagline": "Multi-Variant Catalog, 15-Min Stock Reservation & Razorpay Payments (GCP)",
+      "tagline": "Multi-Variant Catalog, 15-Min Redis Stock Reservation, Razorpay Refunds & Returns (GCP)",
       "techStack": [
         "Node.js",
         "Express.js",
@@ -192,9 +192,10 @@
       "liveUrl": "https://electro.sidhartht.online",
       "githubUrl": "https://github.com/SidharthT-TechExpert/Electro.V2",
       "bulletPoints": [
-        "Prevented checkout overselling under concurrent traffic by implementing a 15-minute Redis-backed stock reservation lock across a multi-variant product catalog.",
-        "Integrated Razorpay payments with signature verification, smart coupon proportional refund calculations, a referral wallet system, and full return lifecycle management.",
-        "Built an admin operations dashboard with dynamic PDF and Excel sales report generation, deployed and hosted on Google Cloud Platform (GCP)."
+        "Developed backend workflows for multi-variant product catalog management, cart, checkout, order processing, and end-to-end return lifecycle management.",
+        "Implemented Redis-backed stock reservation with a 15-minute expiry TTL to prevent overselling during concurrent checkout operations.",
+        "Integrated Razorpay payment processing with signature verification, proportional coupon refund calculations, and referral wallet credits.",
+        "Built an admin operations dashboard with dynamic PDF and Excel sales reporting and deployed the application on Google Cloud Platform (GCP)."
       ]
     },
     {
