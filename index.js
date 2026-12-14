@@ -101,6 +101,39 @@ async function main() {
     });
   }
 
+  // Also compile general Full Stack & Backend Engineer master resumes
+  const masterRoles = [
+    {
+      name: 'Master_Resume_Sidharth_T_Full_Stack',
+      job: {
+        title: 'Full Stack Developer',
+        company: 'General Full Stack',
+        roleCategory: 'Full Stack Developer',
+        remote: true,
+        atsScore: 95,
+        description: 'Full Stack Developer building React, Node.js, NestJS, MongoDB, PostgreSQL, Redis applications'
+      }
+    },
+    {
+      name: 'Master_Resume_Sidharth_T_Backend_Engineer',
+      job: {
+        title: 'Backend Engineer',
+        company: 'General Backend',
+        roleCategory: 'Backend Developer',
+        remote: true,
+        atsScore: 95,
+        description: 'Backend Engineer building Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Redis, REST APIs, e-commerce payment and inventory systems'
+      }
+    }
+  ];
+
+  for (const master of masterRoles) {
+    const htmlPath = path.join(resumesDir, `${master.name}.html`);
+    const pdfPath = path.join(resumesDir, `${master.name}.pdf`);
+    fs.writeFileSync(htmlPath, buildAtsResumeWithReport(profile, master.job).html, 'utf8');
+    resumeBatch.push({ htmlPath, pdfPath });
+  }
+
   const compiledPdfs = await compileAllResumes(resumeBatch);
   console.log(`📄 Compiled ${compiledPdfs.length}/${resumeBatch.length} A4 PDF resumes.`);
 
