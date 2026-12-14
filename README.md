@@ -1,50 +1,51 @@
-# 🚀 Advanced AI Job Co-Pilot & Application CRM (v2.0)
+# 🚀 AI Job Co-Pilot & Application CRM (`job-copilot-matcher`)
 
-Autonomous system tailored for **Sidharth T** to discover, tailor, track, and apply to Junior / Associate Software Engineering roles (**Node.js, NestJS, React, MongoDB, SQL**).
+Autonomous job discovery, ATS resume tailoring, PDF compilation, and application tracking CRM tailored for **Sidharth T** (**₹7–10 LPA** target, **5 quality applications/day** workflow).
 
 ---
 
-## ⚡ What Was Added & Implemented
+## 🎯 Target Roles & Portfolio Strategy
 
-1. **Auto-Compiled A4 PDF Resumes (Zero-Click):**
-   * Uses headless Chromium/Edge (`puppeteer-core`) to automatically render pixel-perfect, single-column ATS `.pdf` files in `./output/resumes/` alongside `.html`.
-   * Ready to upload directly to Workday, Greenhouse, or Lever.
+- **Target Titles:**
+  - `Full Stack Developer`
+  - `Node.js Developer`
+  - `Backend Developer`
+  - `React Developer`
+  - `Software Engineer – Full Stack`
+- **Featured Portfolio Order (Problem → Implementation → Impact):**
+  1. **Speak & Shine** — Backend integrations, WhatsApp automation, API handling, real-world problem-solving (Node.js, React, MongoDB, Redis, Groq AI).
+  2. **HIRED** — Full-stack architecture, frontend/backend integration, Argon2id + dual-mode JWT RBAC authentication, practical feature delivery (NestJS, PostgreSQL, React).
+  3. **QuickBite** — NestJS architecture, multi-role authorization, database design, scalable restaurant & KDS operations (NestJS, PostgreSQL/Prisma, Redis, WebSockets).
 
-2. **In-Page Resume Preview (No Tab Switching):**
-   * Clicking **"📄 View Resume & PDF"** slides open an in-page modal with direct print and instant PDF download buttons.
+---
 
-3. **AI Screening Q&A & Interview Cheat Sheet (`lib/groqTailor.js`):**
-   * Auto-generates answers to *"Why join this company?"* and *"Describe a difficult technical bug solved"*.
-   * Anticipates likely technical questions and suggests talking points referencing **QuickBite**, **Speak & Shine**, and **Electro**.
-   * Integrates live **Llama 3.3 70B** via Groq API (or smart deterministic fallback).
+## ⚡ Key Capabilities
 
-4. **Recruiter Finder & LinkedIn Outreach (`lib/recruiterFinder.js`):**
-   * **1-Click LinkedIn Search:** Directly opens technical recruiters and engineering managers at that exact company.
-   * **300-char LinkedIn Note:** Pre-formatted connection pitch within LinkedIn's character limit.
-   * **Full Cold Email Pitch:** 1-click copy for cold email outreach.
-
-5. **Assisted Browser Auto-Filler (`lib/autofill.js`):**
-   * Launches visible browser, opens the job application URL, and injects your name, email, phone, LinkedIn, GitHub, and portfolio into form inputs.
-
-6. **Persistent Kanban CRM in Dashboard:**
-   * Track application statuses: `📌 Shortlisted`, `🚀 Applied`, `💬 Recruiter Contacted`, `🎯 Interview`, `❌ Archived`.
-   * Stored in browser `localStorage` across reloads with status filter tabs and timestamps.
-
-7. **Daily Telegram Alert Bot (`lib/notifier.js`):**
-   * Automatically formats and sends your top 3 matches every morning to your Telegram chat.
+1. **Live Multi-Platform Discovery (`lib/fetcher.js` & `lib/recruiterFinder.js`):**
+   - Aggregates **Y Combinator**, **HN Who is Hiring**, **Infopark Kerala**, **Hasjob India**, **RemoteOK**, and **Remotive** with request timeouts and disclosed salary extraction.
+   - Provides 1-click filtered search launchers for **LinkedIn Jobs**, **Naukri**, **Wellfound**, **Indeed India**, **YC Jobs**, **Infopark**, and direct **Company Career Pages**.
+2. **ATS Scoring & Tailored A4 PDFs (`lib/matcher.js`, `lib/resumeBuilder.js`, `lib/pdfCompiler.js`):**
+   - Filters out senior/non-dev listings and renders XSS-escaped, single-column A4 HTML + PDF resumes via a single shared headless Chrome/Edge browser instance.
+3. **Full Application CRM & Daily 5-App Goal (`lib/dashboardCrm.js`, `index.js`):**
+   - Tracks **Company, Position, Location, Disclosed Salary, Application Date, Link, Status, and Follow-Up Date/Notes** in `localStorage`, plus a quick-add form for direct career-page and referral applications.
+4. **AI Screening Q&A & Local Chrome Autofill (`lib/groqTailor.js`, `lib/autofill.js`, `server.js`):**
+   - Uses Llama 3.3 70B via Groq (with deterministic offline fallback) and a hardened local HTTP server (`127.0.0.1:3000`, canonical path containment, `POST /api/autofill`).
 
 ---
 
 ## 💻 Commands
 
 ```bash
-# 1. Fetch fresh jobs, compile PDFs, and update dashboard
+# 1. Fetch fresh jobs, compile A4 PDFs, and update dashboard
 npm start
 
-# 2. Open the visual Kanban Dashboard & CRM
+# 2. Start local server (enables 1-click Chrome Auto-Filler from dashboard)
+npm run serve
+
+# 3. Open the dashboard directly as a static HTML file
 npm run dashboard
 
-# 3. Launch Assisted Browser Auto-Filler for Job #0 (or any index)
+# 4. Launch Chrome Auto-Filler from CLI for Job #0 (or any index)
 npm run autofill 0
 ```
 
@@ -52,10 +53,10 @@ npm run autofill 0
 
 ## ⚙️ Configuration (`.env`)
 
-To activate live Llama-3.3-70B AI inference or Telegram morning alerts, copy `.env.example` to `.env`:
+Copy `.env.example` to `.env` to enable optional Groq LLM tailoring and daily Telegram alerts:
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
 TELEGRAM_BOT_TOKEN=your_telegram_bot_token
-TELEGRAM_CHAT_ID=your_telegram_chat_id
+TELEGRAM_CHAT_ID=your_telegram_bot_id
 ```
