@@ -23,6 +23,7 @@
     "JavaScript",
     "TypeScript",
     "React",
+    "React Native",
     "NestJS",
     "Express.js",
     "Backend",
@@ -54,7 +55,7 @@
     "Tailwind CSS",
     "Git"
   ],
-  "summary": "Full Stack Developer with a strong JavaScript/TypeScript and Node.js foundation, experienced in building production React and NestJS applications backed by MongoDB, PostgreSQL, and Redis. Proven record solving real-world engineering challenges through API & WhatsApp integrations, Argon2id/JWT rotation & multi-role RBAC security, resilient database design, automated testing, and cloud deployments (GCP, Railway, Vercel, Cloudflare R2).",
+  "summary": "Full Stack Developer with a strong JavaScript/TypeScript and Node.js foundation, experienced in building production React, React Native, and NestJS applications backed by MongoDB, PostgreSQL, and Redis. Proven record solving real-world engineering challenges through API & WhatsApp integrations, HTTP 206 media streaming, Argon2id/JWT rotation & multi-role RBAC security, resilient database design, automated testing, and cloud deployments (GCP, Railway, Vercel, Cloudflare R2).",
   "skills": {
     "Languages & Runtime": [
       "JavaScript (ES6+)",
@@ -69,17 +70,19 @@
       "Express.js",
       "REST APIs",
       "Socket.io / WebSockets",
-      "Swagger",
+      "Swagger / OpenAPI",
       "Razorpay",
       "Twilio / WhatsApp API",
       "Nodemailer"
     ],
-    "Frontend": [
+    "Frontend & Mobile": [
       "React",
-      "Expo (React Native)",
+      "React Native",
+      "Expo (expo-av)",
       "Vite",
       "Tailwind CSS",
       "TanStack Query",
+      "Zustand",
       "EJS",
       "Bootstrap"
     ],
@@ -124,14 +127,14 @@
       ]
     },
     {
-      "title": "HireD TMS (BuildMatrix) — Enterprise Transportation Management System",
-      "tagline": "Hackathon Team Project: NestJS Modular Monolith, 3 Client Apps & Dual-Mode Auth",
+      "title": "HireD TMS (BuildMatrix) — 5-Member Team Hackathon Project",
+      "tagline": "Enterprise Transportation Management System: NestJS Modular Monolith, 3 Client Apps & Dual-Mode Auth",
       "techStack": ["TypeScript", "NestJS", "PostgreSQL (Neon)", "React", "Expo", "Tailwind CSS", "Cloudflare R2"],
       "liveUrl": "",
       "liveNote": "Live link not available (Hackathon Build)",
       "githubUrl": "https://github.com/Buildathon-HireD-Brototype-2026/BuildMatrix",
       "bulletPoints": [
-        "Solved fragmented B2B logistics coordination by building a NestJS modular monolith powering 3 client apps (Admin Portal, B2B Company Portal, Expo Driver Mobile App) with PostgreSQL (Neon).",
+        "Collaborated in a 5-member engineering team to architect an enterprise TMS with a NestJS modular monolith backend powering 3 client apps (Admin Portal, B2B Company Portal, Expo Driver Mobile App) on PostgreSQL (Neon).",
         "Engineered automated B2B order intake/dispatch, 5-step driver KYC onboarding via Cloudflare R2 presigned uploads, OTP-verified trip closure, revenue-split wallets, payroll, and immutable JSONB snapshots.",
         "Secured multi-client access using Argon2id password hashing, dual-mode JWT rotation (HttpOnly web cookies + Expo SecureStore), and strict 3-tier RBAC."
       ]
@@ -147,6 +150,19 @@
       "bulletPoints": [
         "Designed a normalized multi-tenant PostgreSQL/Prisma schema (outlets, availability calendars, bookings, billing, settlements) with ACID transactions and strict decimal precision.",
         "Implemented multi-role authorization (Super Admin, Owner, Outlet Manager, Kitchen/Billing staff) with default-deny NestJS guards, tenant-scope isolation, Redis caching, and live KDS WebSockets."
+      ]
+    },
+    {
+      "title": "Spotify Clone — Ad-Free YouTube Music Streaming Platform",
+      "tagline": "NestJS + MongoDB + React Native Streaming Proxy & InnerTube Audio Engine",
+      "techStack": ["TypeScript", "NestJS", "MongoDB", "React Native", "Expo (expo-av)", "Zustand", "Swagger"],
+      "liveUrl": "",
+      "liveNote": "Mobile + NestJS API",
+      "githubUrl": "",
+      "repoNote": "Portfolio Project",
+      "bulletPoints": [
+        "Solved ad-interrupted mobile streaming and CORS playback failures by integrating the YouTube InnerTube API with a sandboxed Node VM deciphering engine and an HTTP 206 byte-range audio proxy for instant seeking.",
+        "Built NestJS + MongoDB modules (youtube, playlists, tracks, history) with Swagger OpenAPI docs, automatic playlist/metadata caching, and a React Native (`expo-av` + Zustand) background player with synced lyrics."
       ]
     },
     {
@@ -168,7 +184,7 @@
       "githubUrl": "https://github.com/SidharthT-TechExpert/attendance-trackers",
       "demoUrl": "https://youtu.be/tnSD40zyTc0",
       "bulletPoints": [
-        "Solved manual classroom attendance tracking by building a full-stack Node.js/Express + Firebase web app with role-based access control and real-time attendance updates."
+        "Solved manual classroom attendance tracking by building a full-stack Node.js/Express + Firebase web app with role-based access control, real-time attendance sync, and recorded demo walkthrough."
       ]
     }
   ]
