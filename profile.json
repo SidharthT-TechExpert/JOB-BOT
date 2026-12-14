@@ -196,15 +196,14 @@
       ]
     },
     {
-      "title": "Spotify Clone — Ad-Free YouTube Music Streaming Platform",
-      "tagline": "Additional Project: NestJS HTTP 206 Audio Proxy, MongoDB & React Native App",
-      "techStack": ["TypeScript", "NestJS", "MongoDB", "React Native (Expo)", "Zustand", "Swagger"],
-      "liveUrl": "",
-      "githubUrl": "https://github.com/SidharthT-TechExpert",
-      "githubLabel": "GitHub Profile",
+      "title": "Doka (Spotify Clone) — Ad-Free Music Streaming Platform",
+      "tagline": "Additional Project: NestJS HTTP 206 Audio Proxy, MongoDB, Docker/Nginx & React Native App",
+      "techStack": ["TypeScript", "NestJS", "MongoDB", "React Native (Expo)", "Zustand", "Swagger", "Docker", "Nginx"],
+      "liveUrl": "https://doga.sidhartht.online",
+      "githubUrl": "https://github.com/SidharthT-TechExpert/Doka-",
       "bulletPoints": [
         "Built a NestJS streaming backend using the YouTube InnerTube API with a sandboxed Node VM deciphering engine and an HTTP 206 Partial Content byte-range audio proxy for instant seeking.",
-        "Implemented MongoDB track/playlist caching, listening history sessions, Swagger OpenAPI docs, and a React Native (expo-av) cross-platform player with Zustand state and synced lyrics."
+        "Implemented MongoDB track/playlist caching, listening history sessions, Swagger OpenAPI docs, Docker/Nginx reverse-proxy deployment, and a React Native (expo-av) player with Zustand and synced lyrics."
       ]
     },
     {
