@@ -6,7 +6,7 @@
   <style>
     @page {
       size: A4;
-      margin: 12mm 15mm;
+      margin: 8mm 12mm 8mm 12mm;
     }
     * {
       box-sizing: border-box;
@@ -15,288 +15,254 @@
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 10.5pt;
-      line-height: 1.4;
+      font-size: 9pt;
+      line-height: 1.32;
       color: #1a1a1a;
       background: #ffffff;
-      padding: 20px;
-      max-width: 820px;
+      padding: 0;
       margin: 0 auto;
     }
     a {
       color: #0b57d0;
       text-decoration: none;
     }
-    a:hover {
-      text-decoration: underline;
-    }
     header {
       text-align: center;
-      border-bottom: 2px solid #222;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
+      border-bottom: 2px solid #1e293b;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
     }
     h1 {
-      font-size: 20pt;
+      font-size: 18pt;
       font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 4px;
+      letter-spacing: -0.3px;
+      margin-bottom: 2px;
       text-transform: uppercase;
+      color: #0f172a;
     }
     .headline {
-      font-size: 11pt;
+      font-size: 9.5pt;
       font-weight: 600;
-      color: #333;
-      margin-bottom: 6px;
+      color: #334155;
+      margin-bottom: 4px;
     }
     .contact-bar {
-      font-size: 9pt;
-      color: #555;
+      font-size: 8.5pt;
+      color: #475569;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
     }
     .target-badge {
       display: inline-block;
-      margin-top: 5px;
-      padding: 2px 8px;
-      background: #e8f0fe;
-      border: 1px solid #c2e7ff;
+      margin-top: 4px;
+      padding: 2px 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
       border-radius: 4px;
-      font-size: 8.5pt;
-      color: #044289;
-      font-weight: 500;
+      font-size: 8pt;
+      color: #166534;
+      font-weight: 600;
     }
     section {
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
     h2 {
-      font-size: 11.5pt;
+      font-size: 10pt;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
-      border-bottom: 1px solid #bbb;
+      letter-spacing: 0.6px;
+      border-bottom: 1px solid #cbd5e1;
       padding-bottom: 2px;
-      margin-bottom: 6px;
-      color: #111;
+      margin-bottom: 4px;
+      color: #0f172a;
     }
     p.summary {
-      font-size: 9.5pt;
+      font-size: 8.8pt;
       text-align: justify;
-      color: #2b2b2b;
-      line-height: 1.45;
+      color: #334155;
+      line-height: 1.35;
     }
     .skill-row {
-      font-size: 9pt;
-      margin-bottom: 3px;
-      line-height: 1.35;
+      font-size: 8.5pt;
+      margin-bottom: 2px;
+      line-height: 1.28;
     }
     .skill-cat {
       font-weight: 700;
-      color: #222;
+      color: #0f172a;
       display: inline-block;
-      min-width: 170px;
+      min-width: 175px;
     }
     .skill-items {
-      color: #333;
+      color: #334155;
     }
     .project-entry {
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       page-break-inside: avoid;
     }
     .entry-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
+      gap: 8px;
     }
     .entry-title {
       font-weight: 700;
-      font-size: 10pt;
-      color: #111;
+      font-size: 9.5pt;
+      color: #0f172a;
     }
     .entry-links {
-      font-size: 8.5pt;
+      font-size: 8pt;
+      white-space: nowrap;
     }
     .entry-sub {
-      font-size: 8.5pt;
-      color: #555;
-      margin-bottom: 3px;
+      font-size: 8pt;
+      color: #475569;
+      margin-bottom: 2px;
     }
     .entry-bullets {
-      padding-left: 18px;
-      margin-top: 2px;
+      padding-left: 16px;
+      margin-top: 1px;
     }
     .entry-bullets li {
-      font-size: 9pt;
-      margin-bottom: 2.5px;
-      color: #2b2b2b;
-      line-height: 1.35;
+      font-size: 8.4pt;
+      margin-bottom: 1.5px;
+      color: #334155;
+      line-height: 1.28;
     }
     @media print {
       body {
         padding: 0;
-        max-width: 100%;
+        margin: 0;
       }
       .no-print {
         display: none !important;
       }
-      a {
-        color: #1a1a1a;
-      }
     }
     .print-banner {
       background: #f1f5f9;
-      padding: 10px 14px;
+      padding: 8px 12px;
       border-radius: 6px;
-      margin-bottom: 15px;
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 9pt;
+      font-size: 8.5pt;
     }
     .print-btn {
       background: #0b57d0;
       color: white;
       border: none;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 4px;
       cursor: pointer;
       font-weight: 600;
+      font-size: 8.5pt;
     }
   </style>
 </head>
 <body>
 
   <div class="print-banner no-print">
-    <span>💡 <strong>ATS Resume for:</strong> Unio Digital (Tier III Service Desk Engineer) &middot; ATS Match: <strong>49%</strong></span>
-    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+    <span><strong>Targeted Resume:</strong> Unio Digital (Tier III Service Desk Engineer) &middot; ATS Match: <strong>50%</strong></span>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
   </div>
 
   <header>
     <h1>Sidharth T</h1>
-    <div class="headline">Junior Full-Stack Software Engineer (Node.js · NestJS · React · MongoDB · SQL)</div>
+    <div class="headline">Full Stack Developer | Node.js · NestJS · React · MongoDB · SQL</div>
     <div class="contact-bar">
-      <span>📧 <a href="mailto:sidhartht.online@gmail.com">sidhartht.online@gmail.com</a></span>
-      <span>🌐 <a href="https://sidhartht.online" target="_blank">sidhartht.online</a></span>
-      <span>💼 <a href="https://linkedin.com/in/imsidharth-techexpert" target="_blank">LinkedIn</a></span>
-      <span>💻 <a href="https://github.com/SidharthT-TechExpert" target="_blank">GitHub</a></span>
-      <span>📍 India (Open to Remote / Relocation)</span>
+      <span><a href="mailto:sidhartht.online@gmail.com">sidhartht.online@gmail.com</a></span>
+      <span><a href="https://sidhartht.online/" target="_blank" rel="noopener noreferrer">Portfolio</a></span>
+      <span><a href="https://linkedin.com/in/imsidharth-techexpert" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+      <span><a href="https://github.com/SidharthT-TechExpert" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+      <span>India (Open to Remote / Relocation)</span>
     </div>
-    <div class="target-badge">Tailored Application for: Tier III Service Desk Engineer @ Unio Digital</div>
+    <div class="target-badge">Target Role: Tier III Service Desk Engineer @ Unio Digital (Full Stack Developer)</div>
   </header>
 
   <section>
     <h2>Professional Summary</h2>
-    <p class="summary">Results-driven Full-Stack Software Engineer specializing in Security & Auth. Proven record architecting scalable web applications, secure backend REST APIs with JWT/RBAC, real-time WebSocket communication pipelines, and idempotent payment workflows (Razorpay). Strong background in clean architecture, database schema design, and shipping production-ready digital products for Unio Digital.</p>
+    <p class="summary">Full Stack Software Engineer with strong JavaScript, Node.js, React, and NestJS capabilities paired with MongoDB and SQL (PostgreSQL) database design (Auth &amp; RBAC). Proven record delivering end-to-end production systems—solving server memory bottlenecks, automating WhatsApp &amp; payment APIs, implementing multi-role RBAC, and shipping tested cloud deployments across Speak &amp; Shine, HIRED, and QuickBite for Unio Digital.</p>
   </section>
 
   <section>
     <h2>Technical Skills & Core Competencies</h2>
     <div class="skill-row">
-      <span class="skill-cat">Backend Engineering:</span>
-      <span class="skill-items">Node.js, NestJS, Express.js, RESTful APIs, WebSocket / Socket.io, Clean Architecture, Microservices</span>
+      <span class="skill-cat">Languages &amp; Runtime:</span>
+      <span class="skill-items">JavaScript (ES6+), TypeScript, Node.js, SQL, HTML5 / CSS3</span>
     </div>
 <div class="skill-row">
-      <span class="skill-cat">Frontend Development:</span>
-      <span class="skill-items">React, Angular, TypeScript, JavaScript (ES6+), Tailwind CSS, HTML5/CSS3, Responsive UI</span>
+      <span class="skill-cat">Backend &amp; APIs:</span>
+      <span class="skill-items">NestJS, Express.js, RESTful APIs, WebSockets / Socket.io, Third-Party &amp; WhatsApp API Integrations, Idempotent Webhooks</span>
     </div>
 <div class="skill-row">
-      <span class="skill-cat">Databases & Caching:</span>
-      <span class="skill-items">MongoDB, Mongoose ODM, SQL, PostgreSQL, MySQL, Redis Caching, Firebase</span>
+      <span class="skill-cat">Frontend Engineering:</span>
+      <span class="skill-items">React 18, Next.js, Tailwind CSS, TanStack Query, Zustand, Responsive UI</span>
     </div>
 <div class="skill-row">
-      <span class="skill-cat">Security & Auth:</span>
-      <span class="skill-items">JWT Rotation with Reuse Detection, Argon2 Hashing, Role-Based Access Control (RBAC), CSP / HSTS, SSRF Protection</span>
+      <span class="skill-cat">Databases &amp; Caching:</span>
+      <span class="skill-items">MongoDB (Mongoose), PostgreSQL (Neon), MySQL, Prisma ORM, Redis</span>
     </div>
 <div class="skill-row">
-      <span class="skill-cat">AI & Cloud Storage:</span>
-      <span class="skill-items">Groq API (Whisper v3, Llama 3.3), Cloudflare R2 Pre-signed URLs, AWS EC2, GCP, Railway, Vercel</span>
-    </div>
-<div class="skill-row">
-      <span class="skill-cat">Payments & DevOps:</span>
-      <span class="skill-items">Razorpay Gateway (Idempotency & Webhooks), Nodemailer SMTP, Git, GitHub Actions, Docker, Postman</span>
+      <span class="skill-cat">Auth, Testing &amp; Deployment:</span>
+      <span class="skill-items">JWT Rotation &amp; HttpOnly Cookies, Argon2id &amp; Multi-Role RBAC, Jest &amp; API Integration Testing, Docker, Cloudflare R2, AWS / GCP / GitHub Actions</span>
     </div>
   </section>
 
   <section>
-    <h2>Featured Engineering Projects</h2>
+    <h2>Featured Engineering Projects (Problem &rarr; Implementation &rarr; Impact)</h2>
     
       <div class="project-entry">
         <div class="entry-header">
-          <span class="entry-title">Speak & Shine — AI-Powered Communication Platform</span>
-          <span class="entry-links">
-            <a href="https://speak-shine.sidhartht.online" target="_blank">Live Demo</a> | 
-            <a href="https://github.com/SidharthT-TechExpert/Speak-Shine-" target="_blank">GitHub</a>
-          </span>
+          <span class="entry-title">Speak &amp; Shine — AI Communication &amp; WhatsApp Automation Platform</span>
+          <span class="entry-links"><a href="https://speak-shine.sidhartht.online/" target="_blank" rel="noopener noreferrer">Live Demo</a> &middot; <a href="https://github.com/SidharthT-TechExpert/Speak-Shine-" target="_blank" rel="noopener noreferrer">GitHub</a></span>
         </div>
-        <div class="entry-sub"><strong>Tech Stack:</strong> Node.js · React · MongoDB · Redis · Socket.io · Groq AI (Whisper/Llama) · Cloudflare R2</div>
+        <div class="entry-sub"><strong>Tech Stack:</strong> Node.js · React 18 · MongoDB · Redis · Socket.io · WhatsApp API · Groq AI · Cloudflare R2</div>
         <ul class="entry-bullets">
-          <li>Built an interactive conversational platform with real-time WebSocket communication and Redis session caching for low-latency interactions.</li>
-<li>Integrated Groq AI endpoints (Whisper Large v3 and Llama) to deliver instant analysis on spoken fluency, grammar, and pronunciation.</li>
-<li>Engineered strict security posture: JWT rotation with refresh token reuse detection, 4-tier RBAC, full CSP/HSTS headers, and SSRF-protected media fetches.</li>
-<li>Created high-throughput daily video upload pipeline with Cloudflare R2 object storage and magic-byte file validation.</li>
+          <li>Solved high server memory exhaustion during video coaching uploads by engineering client-side 16-frame extraction and WebRTC/RNNoise preprocessing, cutting backend RAM usage by 93% while maintaining real-time WebSocket queue feedback.</li>
+<li>Built automated WhatsApp messaging workflows and resilient backend API integrations (Groq Whisper/Llama inference, Cloudflare R2 presigned URLs) with retry-safe webhook handling and Redis-backed rate/queue control.</li>
+<li>Implemented JWT rotation with reuse detection, 4-tier RBAC, strict CSP/HSTS headers, and SSRF-safe media validation, backed by automated API tests and production deployment.</li>
         </ul>
       </div>
     
 
       <div class="project-entry">
         <div class="entry-header">
-          <span class="entry-title">QuickBite — Smart Restaurant & Dining Management Engine</span>
-          <span class="entry-links">
-            <a href="https://sidhartht.online" target="_blank">Live Demo</a> | 
-            <a href="https://github.com/SidharthT-TechExpert" target="_blank">GitHub</a>
-          </span>
+          <span class="entry-title">HIRED — Full-Stack Recruitment &amp; Transportation Operations Platform</span>
+          <span class="entry-links"><a href="https://sidhartht.online/" target="_blank" rel="noopener noreferrer">Live Demo</a> &middot; <a href="https://github.com/SidharthT-TechExpert" target="_blank" rel="noopener noreferrer">GitHub</a></span>
         </div>
-        <div class="entry-sub"><strong>Tech Stack:</strong> Node.js · Express.js · Angular · TypeScript · MongoDB · Razorpay · Nodemailer · Render</div>
+        <div class="entry-sub"><strong>Tech Stack:</strong> TypeScript · NestJS · PostgreSQL (Neon) · React · Tailwind CSS · Cloudflare R2 · Jest</div>
         <ul class="entry-bullets">
-          <li>Architected an enterprise-grade 4-tier restaurant engine connecting diners, floor staff, kitchen, and management in real time.</li>
-<li>Engineered live Kitchen Display System (KDS) queues and table-booking engine using WebSockets, reducing wait times and synchronization lag.</li>
-<li>Built multi-branch floor plan configurations, inventory management, and role-based access control (RBAC) for supervisory oversight.</li>
-<li>Implemented end-to-end automated billing workflows integrated with Razorpay gateway, signature validation, and automated thermal receipt generation.</li>
+          <li>Solved fragmented manual onboarding and dispatch coordination by architecting a NestJS modular monolith integrated with a React web portal and role-isolated operational dashboards.</li>
+<li>Implemented end-to-end authentication and authorization using Argon2id password hashing, dual-mode JWT rotation (HttpOnly cookies + mobile token storage), and 3-tier RBAC across tenant boundaries.</li>
+<li>Engineered practical workflow features including 5-step KYC document uploads via Cloudflare R2 presigned URLs, OTP-verified completions, immutable JSONB audit snapshots, and Jest regression tests.</li>
         </ul>
       </div>
     
 
       <div class="project-entry">
         <div class="entry-header">
-          <span class="entry-title">Electro — Full-Stack E-Commerce Platform</span>
-          <span class="entry-links">
-            <a href="https://electro.sidhartht.online" target="_blank">Live Demo</a> | 
-            <a href="https://github.com/SidharthT-TechExpert/Electro.V2" target="_blank">GitHub</a>
-          </span>
+          <span class="entry-title">QuickBite — Multi-Role Restaurant &amp; Dining Management Engine</span>
+          <span class="entry-links"><a href="https://sidhartht.online/" target="_blank" rel="noopener noreferrer">Live Demo</a> &middot; <a href="https://github.com/SidharthT-TechExpert" target="_blank" rel="noopener noreferrer">GitHub</a></span>
         </div>
-        <div class="entry-sub"><strong>Tech Stack:</strong> Node.js · Express.js · MongoDB · SQL · Redis · Tailwind CSS · Razorpay · GCP</div>
+        <div class="entry-sub"><strong>Tech Stack:</strong> TypeScript · NestJS · PostgreSQL · Prisma · Redis · React · WebSockets · Jest</div>
         <ul class="entry-bullets">
-          <li>Engineered production e-commerce platform with multi-variant catalog, 15-minute inventory stock reservation, and race condition prevention.</li>
-<li>Integrated Razorpay payment gateway with automated webhook verification, idempotent order processing, and automated refund lifecycle.</li>
-<li>Implemented dynamic coupon engine with proportional refund calculation, digital wallet referral credits, and automated PDF/Excel sales reports.</li>
-        </ul>
-      </div>
-    
-
-      <div class="project-entry">
-        <div class="entry-header">
-          <span class="entry-title">Attendance Tracker — Institutional Management System</span>
-          <span class="entry-links">
-            
-            <a href="https://github.com/SidharthT-TechExpert/attendance-trackers" target="_blank">GitHub</a>
-          </span>
-        </div>
-        <div class="entry-sub"><strong>Tech Stack:</strong> Node.js · Express.js · Firebase · SQL · Bootstrap · JavaScript</div>
-        <ul class="entry-bullets">
-          <li>Created an institutional attendance system with strict three-tier RBAC (Admin, Teacher, Student) and automated absence alerting.</li>
-<li>Implemented real-time synchronization and exportable performance metrics for classroom analytics.</li>
+          <li>Designed a normalized multi-tenant PostgreSQL/Prisma schema (restaurants, outlets, availability calendars, bookings, billing, and settlements) enforcing strict ACID transactions and decimal precision.</li>
+<li>Built a NestJS modular backend with multi-role authorization (Super Admin, Owner, Outlet Manager, Kitchen/Billing staff) using default-deny guards, tenant-scope isolation, and Redis cache invalidation.</li>
+<li>Delivered real-time Kitchen Display System (KDS) &amp; table-slot synchronization with automated Jest security/integration test suites covering IDOR prevention, booking cut-offs, and API contracts.</li>
         </ul>
       </div>
     
   </section>
 
   <section>
-    <h2>Target Stack & ATS Keyword Alignment</h2>
+    <h2>API Integration, Testing & Deployment Readiness</h2>
     <p class="summary">
-      <strong>Matched Focus Areas:</strong> Security & Auth<br>
-      <strong>Engineering Standards:</strong> Clean Architecture, JWT Rotation, 4-tier RBAC, Idempotent Webhooks, WebSocket Sync, Cloudflare R2 Pre-signed URLs.
+      <strong>Matched Role Skills:</strong> Auth &amp; RBAC<br>
+      <strong>Engineering Practices:</strong> REST & WhatsApp API Integrations, JWT Rotation & Multi-Role RBAC, PostgreSQL/MongoDB Schema Design, Jest Regression Testing, Docker & Cloud Deployments (R2, AWS, GCP).
     </p>
   </section>
 
