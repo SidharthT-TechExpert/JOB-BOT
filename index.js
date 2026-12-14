@@ -156,6 +156,7 @@ async function main() {
 }
 
 function generateKanbanDashboard(profile, jobs) {
+  const linkedInCount = jobs.filter(j => j.isLinkedIn).length;
   const ycCount = jobs.filter(j => j.isYC).length;
   const keralaCount = jobs.filter(j => j.isKerala).length;
   const indiaRemoteCount = jobs.filter(j => j.isIndiaRemote && !j.isKerala).length;
@@ -173,6 +174,12 @@ function generateKanbanDashboard(profile, jobs) {
     const safeUrl = escapeHtml(sanitizeHttpUrl(j.url, '#'));
     const safeRecruiterUrl = escapeHtml(sanitizeHttpUrl(j.outreach && j.outreach.recruiterSearchUrl, '#'));
     const safeCareersUrl = escapeHtml(sanitizeHttpUrl(j.outreach && j.outreach.companyCareersUrl, '#'));
+    const safeDiscussionUrl = j.discussionUrl && j.discussionUrl !== j.url
+      ? escapeHtml(sanitizeHttpUrl(j.discussionUrl, ''))
+      : '';
+    const safeMailtoUrl = j.applyEmail && j.outreach && typeof j.outreach.mailtoUrl === 'string' && j.outreach.mailtoUrl.startsWith('mailto:')
+      ? escapeHtml(j.outreach.mailtoUrl)
+      : '';
     const questions = Array.isArray(j.aiTailoring && j.aiTailoring.interviewQuestions)
       ? j.aiTailoring.interviewQuestions
       : [];
@@ -183,7 +190,7 @@ function generateKanbanDashboard(profile, jobs) {
     const isEligible = j.eligibilityStatus === 'INDIA_ELIGIBLE';
 
     return `
-    <article class="job-card" id="job-card-${i}" data-job-id="${escapeHtml(j.id)}" data-eligible="${isEligible}" data-yc="${Boolean(j.isYC)}" data-kerala="${Boolean(j.isKerala)}" data-india="${Boolean(j.isIndiaRemote)}">
+    <article class="job-card" id="job-card-${i}" data-job-id="${escapeHtml(j.id)}" data-eligible="${isEligible}" data-linkedin="${Boolean(j.isLinkedIn)}" data-yc="${Boolean(j.isYC)}" data-kerala="${Boolean(j.isKerala)}" data-india="${Boolean(j.isIndiaRemote)}">
       <div class="job-header">
         <div class="job-header-main">
           <div class="company-name">${escapeHtml(j.company)}</div>
@@ -195,9 +202,10 @@ function generateKanbanDashboard(profile, jobs) {
             <span>📍 ${escapeHtml(j.location)}</span>
             <span>🌐 ${escapeHtml(j.source)}</span>
             ${j.salary ? `<span class="salary-badge">💰 ${escapeHtml(j.salary)}</span>` : ''}
+            ${j.isLinkedIn ? '<span class="geo-badge" style="background:rgba(0,119,181,0.2);border:1px solid rgba(56,189,248,0.4);color:#38bdf8;">💼 LinkedIn India</span>' : ''}
             ${j.isYC ? '<span class="geo-badge yc-badge">🚀 Y Combinator</span>' : ''}
             ${j.isKerala ? '<span class="geo-badge kerala-badge">🌴 Kerala Tech Hub</span>' : ''}
-            ${j.isIndiaRemote && !j.isKerala ? '<span class="geo-badge india-badge">🇮🇳 India / Global Remote</span>' : ''}
+            ${j.isIndiaRemote && !j.isKerala && !j.isLinkedIn ? '<span class="geo-badge india-badge">🇮🇳 India / Global Remote</span>' : ''}
             ${j.isExplicitJunior ? '<span class="junior-tag">🌟 Junior / 0–3 yrs</span>' : ''}
           </div>
         </div>
@@ -252,9 +260,11 @@ function generateKanbanDashboard(profile, jobs) {
         <button type="button" class="btn btn-primary" data-action="resume" data-index="${i}">
           📄 View Resume & PDF
         </button>
-        <a class="btn btn-apply" href="${safeUrl}" target="_blank" rel="noopener noreferrer">🔗 Open Job Link</a>
+        <a class="btn btn-apply" href="${safeUrl}" target="_blank" rel="noopener noreferrer">🔗 ${j.discussionUrl ? 'Company / Apply Page' : 'Open Job Link'}</a>
+        ${safeMailtoUrl ? `<a class="btn btn-primary" style="background:#047857;" href="${safeMailtoUrl}">📧 Email Apply (${escapeHtml(j.applyEmail)})</a>` : ''}
         <a class="btn btn-linkedin" href="${safeRecruiterUrl}" target="_blank" rel="noopener noreferrer">🔎 Recruiter</a>
         <a class="btn btn-apply" href="${safeCareersUrl}" target="_blank" rel="noopener noreferrer">🏢 Careers Page</a>
+        ${safeDiscussionUrl ? `<a class="btn btn-apply" href="${safeDiscussionUrl}" target="_blank" rel="noopener noreferrer">💬 HN Source</a>` : ''}
       </div>
 
       <!-- ACCORDION -->
@@ -668,6 +678,7 @@ function generateKanbanDashboard(profile, jobs) {
     <div class="filter-tabs">
       <button type="button" class="filter-btn active" data-filter-tag="all">All Top Roles (${jobs.length})</button>
       <button type="button" class="filter-btn" data-filter-tag="eligible">✅ India / Remote Eligible (${eligibleCount})</button>
+      <button type="button" class="filter-btn" data-filter-tag="linkedin">💼 LinkedIn India (${linkedInCount})</button>
       <button type="button" class="filter-btn" data-filter-tag="yc">🚀 YC Startups (${ycCount})</button>
       <button type="button" class="filter-btn" data-filter-tag="kerala">🌴 Kerala IT Hubs (${keralaCount})</button>
       <button type="button" class="filter-btn" data-filter-tag="india">🇮🇳 India Startups (${indiaRemoteCount})</button>
