@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 const { fetchAllJobs } = require('./lib/fetcher');
 const { shortlistTopJobs } = require('./lib/matcher');
-const { generateATSResume } = require('./lib/resumeBuilder');
+const { buildAtsResumeWithReport } = require('./lib/resumeBuilder');
 const { generateColdPitch } = require('./lib/coverLetterBuilder');
 const { compileAllResumes } = require('./lib/pdfCompiler');
 const { generateDeepTailoring } = require('./lib/groqTailor');
@@ -74,7 +74,7 @@ async function main() {
     const resumeHtmlPath = path.join(resumesDir, `${resumeBaseName}.html`);
     const resumePdfPath = path.join(resumesDir, `${resumeBaseName}.pdf`);
 
-    const resumeHtml = generateATSResume(profile, job);
+    const { html: resumeHtml, atsReport } = buildAtsResumeWithReport(profile, job);
     fs.writeFileSync(resumeHtmlPath, resumeHtml, 'utf8');
     resumeBatch.push({ htmlPath: resumeHtmlPath, pdfPath: resumePdfPath });
 
@@ -84,6 +84,7 @@ async function main() {
 
     enhancedTop10.push({
       ...job,
+      atsReport,
       resumeHtmlFilename: `resumes/${resumeBaseName}.html`,
       resumePdfFilename: `resumes/${resumeBaseName}.pdf`,
       coldPitch,
