@@ -12,8 +12,10 @@
   "youtube": "https://www.youtube.com/@ImSidhartht",
   "education": [
     {
-      "qualification": "Higher Secondary (Plus Two)",
-      "note": "Focused on self-taught full-stack engineering, production deployments, and team software builds."
+      "qualification": "Plus Two – Science",
+      "institution": "E.K. Nayanar Smaraka Government Higher Secondary School, Vengad",
+      "year": "2023",
+      "location": "Vengad, Kerala"
     }
   ],
   "targetRoles": [
@@ -147,10 +149,10 @@
       "liveNote": "5-Member Team Project · Live N/A",
       "githubUrl": "https://github.com/Buildathon-HireD-Brototype-2026/BuildMatrix",
       "bulletPoints": [
-        "Collaborated in a 5-member engineering team to build an enterprise Transportation Management System backed by a NestJS modular monolith, PostgreSQL (Neon), and 3 client applications (Admin Portal, B2B Company Portal, Expo Driver Mobile App).",
-        "Implemented automated B2B order intake and driver dispatch workflows, 5-step driver KYC onboarding with Cloudflare R2 presigned uploads, and OTP-verified trip closure.",
-        "Built automated revenue-split wallets, driver payroll calculation, dual-admin invoice verification, and immutable JSONB company/driver audit snapshots.",
-        "Enforced Argon2id password hashing, dual-mode JWT rotation (HttpOnly cookies for web + SecureStore for mobile), and strict 3-tier RBAC across tenant portals."
+        "Built core backend modules as part of a 5-member engineering team for an enterprise Transportation Management System powered by a NestJS modular monolith, PostgreSQL (Neon), and 3 client apps (Admin Portal, B2B Company Portal, Expo Driver Mobile App).",
+        "Implemented B2B order intake and driver dispatch APIs, 5-step driver KYC onboarding with Cloudflare R2 presigned uploads, and OTP-verified trip closure flows.",
+        "Engineered automated revenue-split wallets, driver payroll calculation, dual-admin invoice verification, and immutable JSONB company/driver audit snapshots.",
+        "Implemented Argon2id password hashing, dual-mode JWT rotation (HttpOnly cookies for web + SecureStore for mobile), and strict 3-tier RBAC across tenant portals."
       ]
     },
     {
