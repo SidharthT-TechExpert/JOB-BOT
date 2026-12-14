@@ -14,10 +14,10 @@
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
-const { fetchAllJobs } = require('./lib/fetcher');
+const { fetchAllJobs, enrichShortlistedJobs } = require('./lib/fetcher');
 const { shortlistTopJobs } = require('./lib/matcher');
 const { buildAtsResumeWithReport } = require('./lib/resumeBuilder');
-const { generateColdPitch } = require('./lib/coverLetterBuilder');
+const { generateColdPitch, generateRemoteEligibilityInquiry } = require('./lib/coverLetterBuilder');
 const { compileAllResumes } = require('./lib/pdfCompiler');
 const { generateDeepTailoring } = require('./lib/groqTailor');
 const { generateRecruiterOutreach, generatePlatformLinks } = require('./lib/recruiterFinder');
@@ -46,15 +46,19 @@ async function main() {
   console.log(`🌐 Portfolio: ${profile.portfolio} | GitHub: ${profile.github}\n`);
 
   const rawJobs = await fetchAllJobs();
-  console.log('\n🔍 Scoring and ranking against target developer roles (Excluding Seniors)...');
+  console.log('\n🔍 Scoring and ranking against target developer roles & India-remote eligibility...');
 
-  const top10 = shortlistTopJobs(rawJobs, profile, 10);
+  const initialPool = shortlistTopJobs(rawJobs, profile, 18);
+  console.log(`🔎 Enriching ${initialPool.length} candidate roles with full job descriptions & eligibility metadata...`);
+  const enrichedRaw = await enrichShortlistedJobs(initialPool);
+  const top10 = shortlistTopJobs(enrichedRaw, profile, 10);
+
   console.log(`✨ Shortlisted Top ${top10.length} High-Match Opportunities:\n`);
 
   top10.forEach((job, idx) => {
     const platformLabel = job.isYC ? '🚀 YC Startup' : job.isKerala ? '🌴 Kerala Hub' : job.isIndiaRemote ? '🇮🇳 India Startup' : '🌐 Remote';
     console.log(`   ${idx + 1}. [${job.atsScore}% ATS] ${job.title} @ ${job.company}`);
-    console.log(`      Role Category: [${job.roleCategory}]${job.salary ? ` | Salary: ${job.salary}` : ''}`);
+    console.log(`      Role: [${job.roleCategory}] | ${job.eligibilityLabel || 'Check Eligibility'}${job.salary ? ` | Salary: ${job.salary}` : ''}`);
     console.log(`      Platform: ${platformLabel} | Location: ${job.location}`);
     console.log(`      Link: ${job.url}\n`);
   });
@@ -79,6 +83,9 @@ async function main() {
     resumeBatch.push({ htmlPath: resumeHtmlPath, pdfPath: resumePdfPath });
 
     const coldPitch = generateColdPitch(profile, job);
+    const remoteInquiry = job.eligibilityStatus === 'CONFIRM_REMOTE'
+      ? generateRemoteEligibilityInquiry(profile, job)
+      : '';
     const aiTailoring = await generateDeepTailoring(profile, job);
     const outreach = generateRecruiterOutreach(profile, { ...job, coldPitch });
 
@@ -88,6 +95,7 @@ async function main() {
       resumeHtmlFilename: `resumes/${resumeBaseName}.html`,
       resumePdfFilename: `resumes/${resumeBaseName}.pdf`,
       coldPitch,
+      remoteInquiry,
       aiTailoring,
       outreach
     });
@@ -118,6 +126,7 @@ function generateKanbanDashboard(profile, jobs) {
   const ycCount = jobs.filter(j => j.isYC).length;
   const keralaCount = jobs.filter(j => j.isKerala).length;
   const indiaRemoteCount = jobs.filter(j => j.isIndiaRemote && !j.isKerala).length;
+  const eligibleCount = jobs.filter(j => j.eligibilityStatus === 'INDIA_ELIGIBLE').length;
   const dailyTarget = Number(profile.dailyApplicationTarget) || 5;
   const bookmarkletCode = generateBookmarkletCode(profile);
   const platformLinks = generatePlatformLinks();
@@ -135,20 +144,27 @@ function generateKanbanDashboard(profile, jobs) {
       ? j.aiTailoring.interviewQuestions
       : [];
 
+    const leadName = j.atsReport && j.atsReport.leadProject
+      ? j.atsReport.leadProject.split('—')[0].trim()
+      : 'Speak & Shine';
+    const isEligible = j.eligibilityStatus === 'INDIA_ELIGIBLE';
+
     return `
-    <article class="job-card" id="job-card-${i}" data-job-id="${escapeHtml(j.id)}" data-yc="${Boolean(j.isYC)}" data-kerala="${Boolean(j.isKerala)}" data-india="${Boolean(j.isIndiaRemote)}">
+    <article class="job-card" id="job-card-${i}" data-job-id="${escapeHtml(j.id)}" data-eligible="${isEligible}" data-yc="${Boolean(j.isYC)}" data-kerala="${Boolean(j.isKerala)}" data-india="${Boolean(j.isIndiaRemote)}">
       <div class="job-header">
         <div class="job-header-main">
           <div class="company-name">${escapeHtml(j.company)}</div>
           <h3 class="job-title">${escapeHtml(j.title)}</h3>
           <div class="job-meta">
             <span class="role-category-tag">${escapeHtml(j.roleCategory || 'Full Stack Developer')}</span>
+            <span class="geo-badge ${isEligible ? 'kerala-badge' : 'india-badge'}">${escapeHtml(j.eligibilityLabel || 'Check Eligibility')}</span>
+            <span class="junior-tag">🎯 Lead: ${escapeHtml(leadName)}</span>
             <span>📍 ${escapeHtml(j.location)}</span>
             <span>🌐 ${escapeHtml(j.source)}</span>
             ${j.salary ? `<span class="salary-badge">💰 ${escapeHtml(j.salary)}</span>` : ''}
             ${j.isYC ? '<span class="geo-badge yc-badge">🚀 Y Combinator</span>' : ''}
             ${j.isKerala ? '<span class="geo-badge kerala-badge">🌴 Kerala Tech Hub</span>' : ''}
-            ${j.isIndiaRemote && !j.isKerala ? '<span class="geo-badge india-badge">🇮🇳 India Startup</span>' : ''}
+            ${j.isIndiaRemote && !j.isKerala ? '<span class="geo-badge india-badge">🇮🇳 India / Global Remote</span>' : ''}
             ${j.isExplicitJunior ? '<span class="junior-tag">🌟 Junior / 0–3 yrs</span>' : ''}
           </div>
         </div>
@@ -211,8 +227,15 @@ function generateKanbanDashboard(profile, jobs) {
       <!-- ACCORDION -->
       <div class="accordion-group">
         <details class="tool-details">
-          <summary>📋 Recruiter Cold Pitch & LinkedIn Connection Note</summary>
+          <summary>📋 Recruiter Cold Pitch, Remote Check & LinkedIn Note</summary>
           <div class="tool-content">
+            ${j.remoteInquiry ? `
+            <div class="field-label">
+              <span style="color:#fbbf24;">⚠️ Confirm India Remote Eligibility (Send Before Applying):</span>
+              <button type="button" class="btn-sm" data-copy-target="remote-inquiry-${i}" data-copy-msg="Remote Inquiry Copied!">Copy Inquiry</button>
+            </div>
+            <pre id="remote-inquiry-${i}" style="margin-bottom:12px; border:1px solid rgba(245,158,11,0.35);">${escapeHtml(j.remoteInquiry)}</pre>
+            ` : ''}
             <div class="field-label">
               <span>Full Recruiter Email Pitch:</span>
               <button type="button" class="btn-sm" data-copy-target="pitch-text-${i}" data-copy-msg="Email Pitch Copied!">Copy Pitch</button>
@@ -527,7 +550,7 @@ function generateKanbanDashboard(profile, jobs) {
       <div>
         <h1>🎯 Full Stack & Backend Job Co-Pilot</h1>
         <div class="profile-pill">Candidate: <strong>${escapeHtml(profile.name)}</strong> &middot; ${escapeHtml(profile.headline)}</div>
-        <div class="strategy-pill">Target: ${escapeHtml(profile.salaryTarget || '₹7–10 LPA')} &middot; Portfolio Order: Speak & Shine &rarr; HIRED &rarr; QuickBite</div>
+        <div class="strategy-pill">Target: ${escapeHtml(profile.salaryTarget || '₹7–10 LPA')} &middot; Domain-Adaptive Resumes: Speak &amp; Shine &middot; HireD TMS (5-Member) &middot; QuickBite (WIP) &middot; Electro &middot; Doka</div>
         <div class="profile-links">
           <a href="${portfolioUrl}" target="_blank" rel="noopener noreferrer">Portfolio</a> &middot;
           <a href="${githubUrl}" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;
@@ -611,6 +634,7 @@ function generateKanbanDashboard(profile, jobs) {
 
     <div class="filter-tabs">
       <button type="button" class="filter-btn active" data-filter-tag="all">All Top Roles (${jobs.length})</button>
+      <button type="button" class="filter-btn" data-filter-tag="eligible">✅ India / Remote Eligible (${eligibleCount})</button>
       <button type="button" class="filter-btn" data-filter-tag="yc">🚀 YC Startups (${ycCount})</button>
       <button type="button" class="filter-btn" data-filter-tag="kerala">🌴 Kerala IT Hubs (${keralaCount})</button>
       <button type="button" class="filter-btn" data-filter-tag="india">🇮🇳 India Startups (${indiaRemoteCount})</button>
