@@ -1,14 +1,15 @@
 {
   "name": "Sidharth T",
-  "headline": "Full Stack Developer | Node.js · NestJS · React · MongoDB · SQL",
+  "headline": "Full Stack Developer | Node.js · NestJS · React · TypeScript · MongoDB · PostgreSQL",
   "email": "sidhartht.online@gmail.com",
   "phone": "+91 (Available upon request)",
   "location": "India (Open to Remote / Relocation)",
   "salaryTarget": "₹7–10 LPA",
   "dailyApplicationTarget": 5,
   "portfolio": "https://sidhartht.online",
-  "linkedin": "https://linkedin.com/in/imsidharth-techexpert",
+  "linkedin": "https://www.linkedin.com/in/imsidharth-techexpert",
   "github": "https://github.com/SidharthT-TechExpert",
+  "youtube": "https://www.youtube.com/@ImSidhartht",
   "targetRoles": [
     "Full Stack Developer",
     "Node.js Developer",
@@ -30,6 +31,7 @@
     "PostgreSQL",
     "MySQL",
     "Prisma",
+    "Firebase",
     "REST API",
     "API Integration",
     "WhatsApp Automation",
@@ -41,101 +43,132 @@
     "Deployment",
     "Docker",
     "JWT",
+    "Argon2id",
     "RBAC",
     "Groq AI",
     "Cloudflare R2",
     "AWS",
     "GCP",
+    "Railway",
+    "Vercel",
     "Tailwind CSS",
     "Git"
   ],
-  "summary": "Full Stack Developer with a strong JavaScript/TypeScript and Node.js foundation, experienced in building production React and NestJS applications backed by MongoDB and SQL (PostgreSQL). Proven record solving real-world operational bottlenecks through WhatsApp and third-party API integrations, multi-role RBAC authentication, resilient database design, automated testing, and cloud deployment across Speak & Shine, HIRED, and QuickBite.",
+  "summary": "Full Stack Developer with a strong JavaScript/TypeScript and Node.js foundation, experienced in building production React and NestJS applications backed by MongoDB, PostgreSQL, and Redis. Proven record solving real-world engineering challenges through API & WhatsApp integrations, Argon2id/JWT rotation & multi-role RBAC security, resilient database design, automated testing, and cloud deployments (GCP, Railway, Vercel, Cloudflare R2).",
   "skills": {
     "Languages & Runtime": [
       "JavaScript (ES6+)",
       "TypeScript",
       "Node.js",
+      "C",
       "SQL",
       "HTML5 / CSS3"
     ],
     "Backend & APIs": [
       "NestJS",
       "Express.js",
-      "RESTful APIs",
-      "WebSockets / Socket.io",
-      "Third-Party & WhatsApp API Integrations",
-      "Idempotent Webhooks"
+      "REST APIs",
+      "Socket.io / WebSockets",
+      "Swagger",
+      "Razorpay",
+      "Twilio / WhatsApp API",
+      "Nodemailer"
     ],
-    "Frontend Engineering": [
-      "React 18",
-      "Next.js",
+    "Frontend": [
+      "React",
+      "Expo (React Native)",
+      "Vite",
       "Tailwind CSS",
       "TanStack Query",
-      "Zustand",
-      "Responsive UI"
+      "EJS",
+      "Bootstrap"
     ],
-    "Databases & Caching": [
-      "MongoDB (Mongoose)",
+    "Databases & Cloud": [
       "PostgreSQL (Neon)",
+      "MongoDB",
+      "Redis",
       "MySQL",
-      "Prisma ORM",
-      "Redis"
-    ],
-    "Auth, Testing & Deployment": [
-      "JWT Rotation & HttpOnly Cookies",
-      "Argon2id & Multi-Role RBAC",
-      "Jest & API Integration Testing",
-      "Docker",
+      "Firebase",
+      "Prisma",
       "Cloudflare R2",
-      "AWS / GCP / GitHub Actions"
+      "GCP",
+      "AWS",
+      "Railway",
+      "Vercel",
+      "Cloudinary"
+    ],
+    "Security & Tooling": [
+      "JWT Rotation (HttpOnly)",
+      "Argon2id",
+      "RBAC",
+      "Helmet CSP/HSTS",
+      "SSRF Protection",
+      "Google OAuth",
+      "Infisical",
+      "Jest",
+      "ESLint",
+      "Git / GitHub"
     ]
   },
   "projects": [
     {
-      "title": "Speak & Shine — AI Communication & WhatsApp Automation Platform",
-      "tagline": "Primary Portfolio: Backend Integrations, WhatsApp Automation, API Handling & Real-World Problem-Solving",
-      "techStack": ["Node.js", "React 18", "MongoDB", "Redis", "Socket.io", "WhatsApp API", "Groq AI", "Cloudflare R2"],
+      "title": "Speak & Shine — AI Speaking Practice & Automation Platform",
+      "tagline": "Primary Portfolio: Backend Integrations, WhatsApp Automation, AI Moderation & Real-Time WebSockets",
+      "techStack": ["Node.js", "React", "MongoDB", "Redis", "Socket.io", "Groq AI", "Cloudflare R2"],
       "liveUrl": "https://speak-shine.sidhartht.online",
       "githubUrl": "https://github.com/SidharthT-TechExpert/Speak-Shine-",
       "bulletPoints": [
-        "Solved high server memory exhaustion during video coaching uploads by engineering client-side 16-frame extraction and WebRTC/RNNoise preprocessing, cutting backend RAM usage by 93% while maintaining real-time WebSocket queue feedback.",
-        "Built automated WhatsApp messaging workflows and resilient backend API integrations (Groq Whisper/Llama inference, Cloudflare R2 presigned URLs) with retry-safe webhook handling and Redis-backed rate/queue control.",
-        "Implemented JWT rotation with reuse detection, 4-tier RBAC, strict CSP/HSTS headers, and SSRF-safe media validation, backed by automated API tests and production deployment."
+        "Solved server memory spikes and unsafe media uploads by engineering client-side preprocessing, magic-byte video validation, SSRF protection, and Cloudflare R2 presigned uploads.",
+        "Built real-time WebSocket group chat, Groq Vision/Whisper/Llama AI moderation & feedback, WhatsApp automation workflows, and Redis-backed rate limiting & 7-day scan caching.",
+        "Enforced JWT rotation with refresh-token reuse detection, 4-role RBAC, and strict Helmet CSP/HSTS headers behind reverse-proxy trust on Railway."
       ]
     },
     {
-      "title": "HIRED — Full-Stack Recruitment & Transportation Operations Platform",
-      "tagline": "Full Stack Architecture, Frontend & Backend Integration, Authentication & Practical Feature Delivery",
-      "techStack": ["TypeScript", "NestJS", "PostgreSQL (Neon)", "React", "Tailwind CSS", "Cloudflare R2", "Jest"],
-      "liveUrl": "https://sidhartht.online",
-      "githubUrl": "https://github.com/SidharthT-TechExpert",
+      "title": "HireD TMS (BuildMatrix) — Enterprise Transportation Management System",
+      "tagline": "Hackathon Team Project: NestJS Modular Monolith, 3 Client Apps & Dual-Mode Auth",
+      "techStack": ["TypeScript", "NestJS", "PostgreSQL (Neon)", "React", "Expo", "Tailwind CSS", "Cloudflare R2"],
+      "liveUrl": "",
+      "liveNote": "Live link not available (Hackathon Build)",
+      "githubUrl": "https://github.com/Buildathon-HireD-Brototype-2026/BuildMatrix",
       "bulletPoints": [
-        "Solved fragmented manual onboarding and dispatch coordination by architecting a NestJS modular monolith integrated with a React web portal and role-isolated operational dashboards.",
-        "Implemented end-to-end authentication and authorization using Argon2id password hashing, dual-mode JWT rotation (HttpOnly cookies + mobile token storage), and 3-tier RBAC across tenant boundaries.",
-        "Engineered practical workflow features including 5-step KYC document uploads via Cloudflare R2 presigned URLs, OTP-verified completions, immutable JSONB audit snapshots, and Jest regression tests."
+        "Solved fragmented B2B logistics coordination by building a NestJS modular monolith powering 3 client apps (Admin Portal, B2B Company Portal, Expo Driver Mobile App) with PostgreSQL (Neon).",
+        "Engineered automated B2B order intake/dispatch, 5-step driver KYC onboarding via Cloudflare R2 presigned uploads, OTP-verified trip closure, revenue-split wallets, payroll, and immutable JSONB snapshots.",
+        "Secured multi-client access using Argon2id password hashing, dual-mode JWT rotation (HttpOnly web cookies + Expo SecureStore), and strict 3-tier RBAC."
       ]
     },
     {
       "title": "QuickBite — Multi-Role Restaurant & Dining Management Engine",
-      "tagline": "NestJS Architecture, Multi-Role Authorization, Database Design & Scalable Operations",
-      "techStack": ["TypeScript", "NestJS", "PostgreSQL", "Prisma", "Redis", "React", "WebSockets", "Jest"],
-      "liveUrl": "https://sidhartht.online",
-      "githubUrl": "https://github.com/SidharthT-TechExpert",
+      "tagline": "Work in Progress: NestJS Architecture, Multi-Role Authorization & Scalable Database Design",
+      "techStack": ["TypeScript", "NestJS", "PostgreSQL", "Prisma", "Redis", "React", "WebSockets"],
+      "liveUrl": "https://qickbite.com",
+      "liveNote": "Work in Progress",
+      "githubUrl": "",
+      "repoNote": "Private Repo (WIP)",
       "bulletPoints": [
-        "Designed a normalized multi-tenant PostgreSQL/Prisma schema (restaurants, outlets, availability calendars, bookings, billing, and settlements) enforcing strict ACID transactions and decimal precision.",
-        "Built a NestJS modular backend with multi-role authorization (Super Admin, Owner, Outlet Manager, Kitchen/Billing staff) using default-deny guards, tenant-scope isolation, and Redis cache invalidation.",
-        "Delivered real-time Kitchen Display System (KDS) & table-slot synchronization with automated Jest security/integration test suites covering IDOR prevention, booking cut-offs, and API contracts."
+        "Designed a normalized multi-tenant PostgreSQL/Prisma schema (outlets, availability calendars, bookings, billing, settlements) with ACID transactions and strict decimal precision.",
+        "Implemented multi-role authorization (Super Admin, Owner, Outlet Manager, Kitchen/Billing staff) with default-deny NestJS guards, tenant-scope isolation, Redis caching, and live KDS WebSockets."
       ]
     },
     {
-      "title": "Electro — Full-Stack E-Commerce & Payment Platform",
-      "tagline": "High-Concurrency Catalog, Stock Reservation & Idempotent Payment Processing",
-      "techStack": ["Node.js", "Express.js", "MongoDB", "SQL", "Redis", "Tailwind CSS", "Razorpay", "GCP"],
+      "title": "Electro — Full-Stack E-Commerce Engine",
+      "tagline": "Multi-Variant Catalog, 15-Min Stock Reservation & Razorpay Payments (GCP)",
+      "techStack": ["Node.js", "Express.js", "MongoDB", "Redis", "Tailwind CSS", "Razorpay", "GCP"],
       "liveUrl": "https://electro.sidhartht.online",
       "githubUrl": "https://github.com/SidharthT-TechExpert/Electro.V2",
       "bulletPoints": [
-        "Prevented overselling during concurrent checkouts by building a 15-minute Redis-backed inventory reservation lock and atomic order confirmation pipeline.",
-        "Integrated Razorpay payment webhooks with HMAC signature verification, idempotency keys, and proportional coupon refund calculations, deployed on GCP."
+        "Prevented checkout race conditions by building a 15-minute Redis stock reservation lock, multi-variant catalog, and Razorpay payment/refund lifecycle with proportional coupon refunds.",
+        "Built a referral wallet system and admin dashboard with dynamic PDF/Excel sales report generation, deployed on Google Cloud Platform (GCP)."
+      ]
+    },
+    {
+      "title": "Attendance Tracker — Student Attendance & RBAC Web App",
+      "tagline": "Real-Time Role-Based Student Attendance Management",
+      "techStack": ["Node.js", "Express.js", "Firebase", "Bootstrap"],
+      "liveUrl": "https://attendance-trackers.vercel.app/",
+      "githubUrl": "https://github.com/SidharthT-TechExpert/attendance-trackers",
+      "demoUrl": "https://youtu.be/tnSD40zyTc0",
+      "bulletPoints": [
+        "Solved manual classroom attendance tracking by building a full-stack Node.js/Express + Firebase web app with role-based access control and real-time attendance updates."
       ]
     }
   ]
