@@ -550,7 +550,7 @@ function generateKanbanDashboard(profile, jobs) {
       <div>
         <h1>🎯 Full Stack & Backend Job Co-Pilot</h1>
         <div class="profile-pill">Candidate: <strong>${escapeHtml(profile.name)}</strong> &middot; ${escapeHtml(profile.headline)}</div>
-        <div class="strategy-pill">Target: ${escapeHtml(profile.salaryTarget || '₹7–10 LPA')} &middot; Domain-Adaptive Resumes: Speak &amp; Shine &middot; HireD TMS (5-Member) &middot; QuickBite (WIP) &middot; Electro &middot; Doka</div>
+        <div class="strategy-pill">Target: ${escapeHtml(profile.salaryTarget || '₹7–10 LPA')} &middot; Domain-Adaptive Resumes: Speak &amp; Shine &middot; HireD TMS (Team Lead, 5-Member) &middot; QuickBite (WIP) &middot; Electro &middot; Doka</div>
         <div class="profile-links">
           <a href="${portfolioUrl}" target="_blank" rel="noopener noreferrer">Portfolio</a> &middot;
           <a href="${githubUrl}" target="_blank" rel="noopener noreferrer">GitHub</a> &middot;

@@ -131,7 +131,16 @@
     {
       "title": "Speak & Shine — AI-Powered Speaking Practice Platform",
       "tagline": "Primary Portfolio: Backend Integrations, WhatsApp Automation, AI Moderation & Real-Time WebSockets",
-      "techStack": ["Node.js", "React", "MongoDB", "Redis", "Socket.io", "WhatsApp / Twilio", "Groq AI", "Cloudflare R2"],
+      "techStack": [
+        "Node.js",
+        "React",
+        "MongoDB",
+        "Redis",
+        "Socket.io",
+        "WhatsApp / Twilio",
+        "Groq AI",
+        "Cloudflare R2"
+      ],
       "liveUrl": "https://speak-shine.sidhartht.online",
       "githubUrl": "https://github.com/SidharthT-TechExpert/Speak-Shine-",
       "bulletPoints": [
@@ -142,15 +151,23 @@
       ]
     },
     {
-      "title": "HireD TMS (BuildMatrix) — 5-Member Team Enterprise TMS",
-      "tagline": "5-Member Team Project: NestJS Modular Monolith, 3 Client Apps & Dual-Mode Auth",
-      "techStack": ["TypeScript", "NestJS", "PostgreSQL (Neon)", "React", "Expo", "Tailwind CSS", "Cloudflare R2"],
+      "title": "HireD TMS (BuildMatrix) — 5-Member Team Project (Team Lead)",
+      "tagline": "Team Lead (5-Member Team): NestJS Modular Monolith, 3 Client Apps & Dual-Mode Auth",
+      "techStack": [
+        "TypeScript",
+        "NestJS",
+        "PostgreSQL (Neon)",
+        "React",
+        "Expo",
+        "Tailwind CSS",
+        "Cloudflare R2"
+      ],
       "liveUrl": "",
-      "liveNote": "5-Member Team Project · Live N/A",
+      "liveNote": "Team Lead · 5-Member Team · Live N/A",
       "githubUrl": "https://github.com/Buildathon-HireD-Brototype-2026/BuildMatrix",
       "bulletPoints": [
-        "Built core backend modules as part of a 5-member engineering team for an enterprise Transportation Management System powered by a NestJS modular monolith, PostgreSQL (Neon), and 3 client apps (Admin Portal, B2B Company Portal, Expo Driver Mobile App).",
-        "Implemented B2B order intake and driver dispatch APIs, 5-step driver KYC onboarding with Cloudflare R2 presigned uploads, and OTP-verified trip closure flows.",
+        "Served as Team Lead for a 5-member engineering team and built core backend modules for an enterprise Transportation Management System powered by a NestJS modular monolith, PostgreSQL (Neon), and 3 client apps (Admin Portal, B2B Company Portal, Expo Driver Mobile App).",
+        "Architected and implemented B2B order intake and driver dispatch APIs, 5-step driver KYC onboarding with Cloudflare R2 presigned uploads, and OTP-verified trip closure flows.",
         "Engineered automated revenue-split wallets, driver payroll calculation, dual-admin invoice verification, and immutable JSONB company/driver audit snapshots.",
         "Implemented Argon2id password hashing, dual-mode JWT rotation (HttpOnly cookies for web + SecureStore for mobile), and strict 3-tier RBAC across tenant portals."
       ]
@@ -201,7 +218,16 @@
     {
       "title": "Doka (Spotify Clone) — Ad-Free Music Streaming Platform",
       "tagline": "Additional Project: NestJS HTTP 206 Audio Proxy, MongoDB, Docker/Nginx & React Native App",
-      "techStack": ["TypeScript", "NestJS", "MongoDB", "React Native (Expo)", "Zustand", "Swagger", "Docker", "Nginx"],
+      "techStack": [
+        "TypeScript",
+        "NestJS",
+        "MongoDB",
+        "React Native (Expo)",
+        "Zustand",
+        "Swagger",
+        "Docker",
+        "Nginx"
+      ],
       "liveUrl": "https://doga.sidhartht.online",
       "githubUrl": "https://github.com/SidharthT-TechExpert/Doka-",
       "bulletPoints": [
