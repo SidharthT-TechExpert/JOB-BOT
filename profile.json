@@ -3,7 +3,7 @@
   "headline": "Full Stack Developer | Backend Engineering | API Development | Application Architecture",
   "email": "sidhartht900@gmail.com",
   "phone": "+91 8848096746",
-  "location": "India (Open to Remote / Relocation)",
+  "location": "Kannur, Kerala, India",
   "salaryTarget": "₹7–10 LPA",
   "dailyApplicationTarget": 5,
   "portfolio": "https://sidhartht.online",
@@ -15,7 +15,7 @@
       "qualification": "Plus Two – Science",
       "institution": "E.K. Nayanar Smaraka Government Higher Secondary School, Vengad",
       "year": "2023",
-      "location": "Vengad, Kerala"
+      "location": "Kannur, Kerala"
     }
   ],
   "targetRoles": [
@@ -79,9 +79,12 @@
       "Express.js",
       "REST APIs",
       "Socket.io / WebSockets",
-      "Swagger (OpenAPI)",
+      "Swagger (OpenAPI)"
+    ],
+    "Integrations": [
       "Razorpay",
-      "Twilio / WhatsApp API"
+      "Twilio",
+      "WhatsApp API"
     ],
     "Frontend & Mobile": [
       "React",
@@ -210,8 +213,8 @@
       "githubUrl": "https://github.com/SidharthT-TechExpert/Electro.V2",
       "bulletPoints": [
         "Developed backend workflows for multi-variant product catalog management, cart, checkout, order processing, and end-to-end return lifecycle management.",
-        "Implemented Redis-backed stock reservation with a 15-minute expiry TTL to prevent overselling during concurrent checkout operations.",
-        "Integrated Razorpay payment processing with signature verification, proportional coupon refund calculations, and referral wallet credits.",
+        "Implemented Redis-backed inventory reservation with a 15-minute TTL to manage temporary stock allocation and prevent overselling during concurrent checkout.",
+        "Integrated Razorpay payment signature verification and proportional coupon-refund calculations across the return workflow, alongside referral wallet credits.",
         "Built an admin operations dashboard with dynamic PDF and Excel sales reporting and deployed the application on Google Cloud Platform (GCP)."
       ]
     },
