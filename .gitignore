@@ -1,2 +1,8 @@
 .env
+.env.local
+.env.*.local
+.env.accounts.local
 node_modules/
+.agents/pipeline-state.md
+.agents/*.local.md
+.agents/tasks/
