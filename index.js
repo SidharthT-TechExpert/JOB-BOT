@@ -78,7 +78,7 @@ async function main() {
     const resumeHtmlPath = path.join(resumesDir, `${resumeBaseName}.html`);
     const resumePdfPath = path.join(resumesDir, `${resumeBaseName}.pdf`);
 
-    const { html: resumeHtml, atsReport } = buildAtsResumeWithReport(profile, job);
+    const { html: resumeHtml, atsReport } = buildAtsResumeWithReport(profile, job, { layout: 'one-page' });
     fs.writeFileSync(resumeHtmlPath, resumeHtml, 'utf8');
     resumeBatch.push({ htmlPath: resumeHtmlPath, pdfPath: resumePdfPath });
 
@@ -101,10 +101,35 @@ async function main() {
     });
   }
 
-  // Also compile general Full Stack & Backend Engineer master resumes
+  // Compile both 1-Page ATS and 2-Page Detailed master resumes
   const masterRoles = [
     {
+      name: 'Master_Resume_Sidharth_T_1Page_Full_Stack',
+      layout: 'one-page',
+      job: {
+        title: 'Full Stack Developer',
+        company: 'General Full Stack',
+        roleCategory: 'Full Stack Developer',
+        remote: true,
+        atsScore: 95,
+        description: 'Full Stack Developer building React, Node.js, NestJS, MongoDB, PostgreSQL, Redis applications'
+      }
+    },
+    {
+      name: 'Master_Resume_Sidharth_T_1Page_Backend',
+      layout: 'one-page',
+      job: {
+        title: 'Backend Engineer',
+        company: 'General Backend',
+        roleCategory: 'Backend Developer',
+        remote: true,
+        atsScore: 95,
+        description: 'Backend Engineer building Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Redis, REST APIs, e-commerce payment and inventory systems'
+      }
+    },
+    {
       name: 'Master_Resume_Sidharth_T_Full_Stack',
+      layout: 'two-page',
       job: {
         title: 'Full Stack Developer',
         company: 'General Full Stack',
@@ -116,6 +141,7 @@ async function main() {
     },
     {
       name: 'Master_Resume_Sidharth_T_Backend_Engineer',
+      layout: 'two-page',
       job: {
         title: 'Backend Engineer',
         company: 'General Backend',
@@ -130,7 +156,7 @@ async function main() {
   for (const master of masterRoles) {
     const htmlPath = path.join(resumesDir, `${master.name}.html`);
     const pdfPath = path.join(resumesDir, `${master.name}.pdf`);
-    fs.writeFileSync(htmlPath, buildAtsResumeWithReport(profile, master.job).html, 'utf8');
+    fs.writeFileSync(htmlPath, buildAtsResumeWithReport(profile, master.job, { layout: master.layout }).html, 'utf8');
     resumeBatch.push({ htmlPath, pdfPath });
   }
 
@@ -172,6 +198,7 @@ function generateKanbanDashboard(profile, jobs) {
 
   const jobCards = jobs.map((j, i) => {
     const safeUrl = escapeHtml(sanitizeHttpUrl(j.url, '#'));
+    const safeFounderUrl = escapeHtml(sanitizeHttpUrl(j.outreach && j.outreach.founderSearchUrl, '#'));
     const safeRecruiterUrl = escapeHtml(sanitizeHttpUrl(j.outreach && j.outreach.recruiterSearchUrl, '#'));
     const safeCareersUrl = escapeHtml(sanitizeHttpUrl(j.outreach && j.outreach.companyCareersUrl, '#'));
     const safeDiscussionUrl = j.discussionUrl && j.discussionUrl !== j.url
@@ -263,6 +290,7 @@ function generateKanbanDashboard(profile, jobs) {
         <a class="btn btn-apply" href="${safeUrl}" target="_blank" rel="noopener noreferrer">🔗 ${j.discussionUrl ? 'Company / Apply Page' : 'Open Job Link'}</a>
         ${safeMailtoUrl ? `<a class="btn btn-primary" style="background:#047857;" href="${safeMailtoUrl}">📧 Email Apply (${escapeHtml(j.applyEmail)})</a>` : ''}
         <a class="btn btn-linkedin" href="${safeRecruiterUrl}" target="_blank" rel="noopener noreferrer">🔎 Recruiter</a>
+        <a class="btn btn-linkedin" style="background:#0369a1;" href="${safeFounderUrl}" target="_blank" rel="noopener noreferrer">👤 Founder / CTO</a>
         <a class="btn btn-apply" href="${safeCareersUrl}" target="_blank" rel="noopener noreferrer">🏢 Careers Page</a>
         ${safeDiscussionUrl ? `<a class="btn btn-apply" href="${safeDiscussionUrl}" target="_blank" rel="noopener noreferrer">💬 HN Source</a>` : ''}
       </div>
