@@ -20,9 +20,9 @@ You are the **UI & Document Craft Reviewer** for **AI Job Co-Pilot & Application
 
 ## Core UI & Print Review Rules
 
-1. **ATS Resume Single-Column & A4 1-Page Print Integrity (`lib/resumeBuilder.js`):**
+1. **ATS Resume Single-Column & A4 Print Integrity (`lib/resumeBuilder.js`):**
    - Keep a **single-column, ATS-parseable semantic HTML structure** (`header`, section headings, `ul/li` bullets, plain text contact bar) — no multi-column tables, decorative SVGs, or hidden text that breaks Workday/Greenhouse/Lever parsers.
-   - Maintain `@page { size: A4; margin: ... }` and compact typography (`pt` units, `line-height`, 3 flagship projects max) so `pdfCompiler.js` renders cleanly onto **1 A4 page** without awkward page splits or clipped margins.
+   - Maintain `@page { size: A4; margin: ... }`, readable 9.5–10.5pt typography, and intentional page balancing (1-page or clean 2-page layout without orphaned headings, dangling lines, or large empty whitespace gaps).
    - Preserve high-contrast black/slate ink on `#ffffff` background so printed and screen-read PDFs remain sharp.
 
 2. **Dashboard Visual Consistency & Contrast (`index.js`):**
