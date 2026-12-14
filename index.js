@@ -67,6 +67,13 @@ async function main() {
   const resumesDir = path.join(outputDir, 'resumes');
   fs.mkdirSync(resumesDir, { recursive: true });
 
+  // Remove stale resumes from previous runs so output/resumes stays clean
+  for (const entry of fs.readdirSync(resumesDir, { withFileTypes: true })) {
+    if (entry.isFile() && (entry.name.endsWith('.html') || entry.name.endsWith('.pdf'))) {
+      fs.unlinkSync(path.join(resumesDir, entry.name));
+    }
+  }
+
   console.log('⚙️ Generating Tailored ATS HTML Resumes & Outreach Assets...');
   const resumeBatch = [];
   const enhancedTop10 = [];

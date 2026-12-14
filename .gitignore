@@ -6,3 +6,4 @@ node_modules/
 .agents/pipeline-state.md
 .agents/*.local.md
 .agents/tasks/
+output/
