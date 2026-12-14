@@ -77,6 +77,9 @@ async function main() {
   console.log('⚙️ Generating Tailored ATS HTML Resumes & Outreach Assets...');
   const resumeBatch = [];
   const enhancedTop10 = [];
+  let groqSuccessCount = 0;
+  const groqModelsUsed = new Set();
+  let lastGroqError = '';
 
   for (let idx = 0; idx < top10.length; idx++) {
     const job = top10[idx];
@@ -85,15 +88,28 @@ async function main() {
     const resumeHtmlPath = path.join(resumesDir, `${resumeBaseName}.html`);
     const resumePdfPath = path.join(resumesDir, `${resumeBaseName}.pdf`);
 
-    const { html: resumeHtml, atsReport } = buildAtsResumeWithReport(profile, job, { layout: 'one-page' });
+    if (idx > 0 && process.env.GROQ_API_KEY) {
+      await new Promise(r => setTimeout(r, 700));
+    }
+    const aiTailoring = await generateDeepTailoring(profile, job);
+    if (aiTailoring && aiTailoring.source === 'groq') {
+      groqSuccessCount++;
+      if (aiTailoring.model) groqModelsUsed.add(aiTailoring.model);
+    } else if (aiTailoring && aiTailoring.groqError) {
+      lastGroqError = aiTailoring.groqError;
+    }
+
+    const { html: resumeHtml, atsReport } = buildAtsResumeWithReport(profile, job, {
+      layout: 'one-page',
+      customSummary: aiTailoring && aiTailoring.resumeSummary
+    });
     fs.writeFileSync(resumeHtmlPath, resumeHtml, 'utf8');
     resumeBatch.push({ htmlPath: resumeHtmlPath, pdfPath: resumePdfPath });
 
-    const coldPitch = generateColdPitch(profile, job);
+    const coldPitch = (aiTailoring && aiTailoring.coldPitch) || generateColdPitch(profile, job);
     const remoteInquiry = job.eligibilityStatus === 'CONFIRM_REMOTE'
       ? generateRemoteEligibilityInquiry(profile, job)
       : '';
-    const aiTailoring = await generateDeepTailoring(profile, job);
     const outreach = generateRecruiterOutreach(profile, { ...job, coldPitch });
 
     enhancedTop10.push({
@@ -106,6 +122,11 @@ async function main() {
       aiTailoring,
       outreach
     });
+  }
+
+  if (process.env.GROQ_API_KEY) {
+    const modelSummary = groqModelsUsed.size ? Array.from(groqModelsUsed).join(', ') : 'fallback';
+    console.log(`🤖 Groq AI Tailoring: ${groqSuccessCount}/${top10.length} jobs tailored live (${modelSummary})${lastGroqError && groqSuccessCount === 0 ? ` — ${lastGroqError}` : ''}`);
   }
 
   // Compile both 1-Page ATS and 2-Page Detailed master resumes
@@ -241,6 +262,7 @@ function generateKanbanDashboard(profile, jobs) {
             ${j.isKerala ? '<span class="geo-badge kerala-badge">🌴 Kerala Tech Hub</span>' : ''}
             ${j.isIndiaRemote && !j.isKerala && !j.isLinkedIn ? '<span class="geo-badge india-badge">🇮🇳 India / Global Remote</span>' : ''}
             ${j.isExplicitJunior ? '<span class="junior-tag">🌟 Junior / 0–3 yrs</span>' : ''}
+            ${j.aiTailoring && j.aiTailoring.source === 'groq' ? `<span class="junior-tag" style="background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.4);color:#d8b4fe;">🤖 Groq (${escapeHtml(j.aiTailoring.model || 'LLM')})</span>` : ''}
           </div>
         </div>
         <div class="score-badge">
