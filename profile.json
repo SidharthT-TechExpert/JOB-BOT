@@ -1,6 +1,6 @@
 {
   "name": "Sidharth T",
-  "headline": "Full-Stack Developer | Node.js · NestJS · Next.js · React · AI & Agentic Coding",
+  "headline": "Full-Stack Developer | Node.js · NestJS · Next.js · React · TypeScript",
   "email": "sidhartht900@gmail.com",
   "phone": "+91 8848096746",
   "location": "Kannur, Kerala, India",
@@ -150,7 +150,7 @@
   "projects": [
     {
       "title": "Speak & Shine — Baileys WhatsApp & Groq AI Fluency Lab",
-      "tagline": "Lead Full-Stack Architect (1,299/1,503 Commits): Express 5, Groq AI, LiveKit, Baileys & MCP",
+      "tagline": "Lead Full-Stack Architect: Express 5, Groq AI, LiveKit, Baileys WhatsApp & MCP Tooling",
       "techStack": [
         "Node.js",
         "Express 5",
@@ -168,14 +168,14 @@
       "liveUrl": "https://speak-shine.sidhartht.online",
       "githubUrl": "https://github.com/SidharthT-TechExpert/Speak-Shine-",
       "bulletPoints": [
-        "Lead Full-Stack Architect (1,299 of 1,503 commits across 6 contributors) building Express 5 APIs, async videoQueue pipelines, Baileys WhatsApp IST cron automation, LiveKit trainer rooms, Socket.io chat, Groq Whisper/Llama Vision fluency scoring, and MCP/OpenAPI 3.1 tooling.",
-        "Eliminated server memory pressure & spoofed uploads via browser 12-frame Canvas extraction with perceptual SHA-256 hashing (cutting server RAM usage by 93%), Cloudflare R2 Range (8 KiB) magic-byte validation, confirm-URL SSRF allowlists, and presigned R2 uploads.",
-        "Secured platform with Argon2 + 60s JWT refresh-grace & reuse revocation, 5-role RBAC, Razorpay HMAC webhooks, Redis 7-day caching, Docker/Nginx deployment, and 23/23 Vitest suites (189/189 tests + 12/12 daily-reset tests passing)."
+        "Lead Full-Stack Architect across a 6-contributor platform building Express 5 async video queues, Baileys WhatsApp daily IST prompt crons, LiveKit trainer rooms, Socket.io chat, Groq Whisper/Llama Vision scoring, and MCP/OpenAPI 3.1 tooling.",
+        "Reduced server memory usage by 93% via client-side 12-frame Canvas extraction with perceptual hashing and SHA-256 content verification, paired with Cloudflare R2 8 KiB range magic-byte checks, SSRF allowlists, and presigned uploads.",
+        "Secured endpoints with Argon2, 60s JWT refresh-grace and reuse revocation, 5-role RBAC, Razorpay HMAC webhooks, Redis 7-day caching, Docker/Nginx deployment, and 189 passing Vitest automated tests (23/23 suites)."
       ]
     },
     {
       "title": "HireD TMS (BuildMatrix) — B2B Fleet Dispatch & Billing Platform (Team Lead)",
-      "tagline": "Team Lead · 5-Dev Buildathon (347/432 Commits): 4 Apps, 15 NestJS Modules, 174 Routes & 37 Migrations",
+      "tagline": "Team Lead · 5-Member Team: 4 Monorepo Apps, 15-Module NestJS API, 174 Routes & 37 Migrations",
       "techStack": [
         "TypeScript",
         "NestJS",
@@ -189,14 +189,14 @@
       "liveNote": "Team Lead · 5-Member Team · Live N/A",
       "githubUrl": "https://github.com/Buildathon-HireD-Brototype-2026/BuildMatrix",
       "bulletPoints": [
-        "Served as Team Lead & Full-Stack Architect (347 of 432 non-merge commits) delivering 4 monorepo apps (15-module NestJS API with 174 endpoints & 37 PostgreSQL migrations, 15-page Admin Portal, B2B Portal, Expo Driver App).",
-        "Engineered PostgreSQL row-level FOR UPDATE transactions so OTP-verified trip closure, payroll creation, and driver wallet credits commit or roll back atomically, alongside dual-admin GST statement approval, financial PII sanitization, and R2 magic-byte KYC uploads.",
-        "Secured with Argon2id, dual-mode SHA-256 rotating refresh tokens (HttpOnly cookies + Expo SecureStore), and 3-role RBAC; verified with 41/41 backend Jest suites (558/558 tests), 57/57 driver-app tests, and 6/6 b2b-portal tests passing."
+        "Served as Team Lead for a 5-member engineering team, owning API architecture and delivery across 4 monorepo apps: a 15-module NestJS API (174 endpoints, 37 PostgreSQL migrations), 15-page Admin Portal, B2B Portal, and Expo Driver App.",
+        "Engineered PostgreSQL row-level FOR UPDATE transactions so OTP-verified trip closure, payroll creation, and driver wallet credits commit or roll back atomically, alongside dual-admin GST invoicing, financial PII sanitization, and R2 magic-byte KYC uploads.",
+        "Implemented Argon2id, dual-mode SHA-256 rotating refresh tokens (HttpOnly cookies + Expo SecureStore), and 3-role RBAC; verified with 558 automated Jest backend tests passing (41/41 suites), 57 driver-app tests, and 6 b2b-portal test scripts."
       ]
     },
     {
-      "title": "QuickBite — Multi-Portal Destination Dining & Pre-Booking Platform (Flagship · WIP)",
-      "tagline": "In Development (235/235 Commits): Turborepo, Next.js 15, NestJS 11 & 36-Model Prisma Schema",
+      "title": "QuickBite — Multi-Portal Restaurant Discovery & Pre-Booking Platform (WIP)",
+      "tagline": "Independent Flagship (In Development): Turborepo, Next.js 15, NestJS 11 & 36-Model Prisma Schema",
       "techStack": [
         "Next.js 15",
         "React 19",
@@ -212,14 +212,14 @@
       "githubUrl": "",
       "repoNote": "Private Repo (WIP)",
       "bulletPoints": [
-        "Authored 100% of 235 post-reset commits in a Turborepo/pnpm monorepo with Next.js 15 subdomain portals (Admin, Owner, Outlet) and a NestJS 11 API backed by a 36-model PostgreSQL/Prisma 6 schema.",
-        "Enforced global ThrottlerGuard -> JwtAuthGuard -> RolesGuard -> TenantScopeGuard stack with Redis jti token revocation, atomic PostgreSQL pg_advisory_xact_lock slot bookings, HMAC-SHA256 Digital VIP Pass QR, SVG floor plans, and 4-doc R2 KYC.",
-        "Verified with 9/9 NestJS Jest security suites (57/57 concurrency/IDOR/SSRF tests passing) and zero-error pnpm typecheck/Next lint while wiring standalone billing/kitchen modules and live payment gateway integration."
+        "Independently developed a Turborepo monorepo featuring Next.js 15 portals for Admin, Owner, and Outlet roles, backed by a modular NestJS 11 API and a 36-model PostgreSQL/Prisma 6 schema.",
+        "Implemented layered request protection with rate limiting, JWT authentication, role-based authorization, tenant isolation, and Redis-backed token revocation, verified by 57 automated Jest security tests passing across 9/9 suites.",
+        "Designed PostgreSQL transaction-level advisory locks to prevent conflicting table-slot bookings, alongside HMAC-SHA256-signed digital VIP passes, SVG floor-plan review, and R2 KYC verification (actively wiring billing and payment modules)."
       ]
     },
     {
-      "title": "Electro — Solo Full-Stack E-Commerce & Payment Platform (360 Commits)",
-      "tagline": "Atomic 15-Min MongoDB/Redis Stock Locks, Razorpay HMAC Refunds & Admin Reports (GCP)",
+      "title": "Electro — Solo Full-Stack E-Commerce & Payment Platform",
+      "tagline": "Solo-Built Storefront & Admin Engine: Atomic Stock Holds, Razorpay HMAC Refunds & Reports (GCP)",
       "techStack": [
         "Node.js",
         "Express 5",
@@ -234,13 +234,13 @@
       "liveUrl": "https://electro.sidhartht.online",
       "githubUrl": "https://github.com/SidharthT-TechExpert/Electro.V2",
       "bulletPoints": [
-        "Solely built all 360 commits of an Express 5 / MongoDB / Redis electronics platform implementing atomic variants.$.reserved 15-minute payment holds, 1-minute node-cron expiry release, and real-time Socket.io stockUpdated broadcasts.",
-        "Integrated Razorpay HMAC-SHA256 verification (with auto-refund on expired capture), proportional partial-return math preserving immutable originalCouponDiscount/deliveryCharge, referral WalletTransaction credits, magic-byte Cloudinary uploads, and PDFKit/ExcelJS reports on GCP."
+        "Solo-built an Express 5 / MongoDB / Redis e-commerce storefront and admin platform implementing atomic inventory reservation for multi-variant products with 15-minute timed checkout holds, automated 1-minute expiry release, and real-time Socket.io stock sync.",
+        "Integrated Razorpay HMAC-SHA256 payment verification with automatic refunds on expired captures, proportional partial-return coupon and delivery refund calculations, referral wallet credits, magic-byte Cloudinary uploads, and PDF/Excel admin reports on GCP."
       ]
     },
     {
-      "title": "Doka (Doga) — GridFS HTTP 206 Audio Streaming & Expo 52 App (110/110 Solo Commits)",
-      "tagline": "NestJS 10 HTTP 206/416 Byte-Range Proxy, MongoDB GridFSBucket, Redis & Expo 52 Client",
+      "title": "Doka (Doga) — GridFS HTTP 206 Audio Streaming & Expo 52 App",
+      "tagline": "Solo-Built Streaming Backend & Mobile Client: NestJS 10 Byte-Range Proxy, GridFS & Expo 52",
       "techStack": [
         "TypeScript",
         "NestJS 10",
@@ -255,8 +255,8 @@
       "liveUrl": "https://doga.sidhartht.online",
       "githubUrl": "https://github.com/SidharthT-TechExpert/Doka-",
       "bulletPoints": [
-        "Solo-authored 110/110 commits uniting a NestJS 10 HTTP 206/HEAD/416 byte-range proxy, MongoDB GridFSBucket uploads (50 MB Multer + ffprobe/ffmpeg AAC extraction), 64-byte Range probing, and hybrid YouTube/Spotify playlist imports with IFrame failover.",
-        "Hardened with Helmet, ThrottlerGuard, NoSQL/XSS sanitizer, SSRF checks, Redis caching, Swagger docs, Docker/Nginx configs, and an Expo 52 React Native Web/Android player featuring Zustand persistence and offline FileSystem caching."
+        "Solo-built a NestJS 10 HTTP 206/HEAD/416 byte-range streaming backend, MongoDB GridFS audio/video ingestion (50 MB allowlist and ffmpeg AAC extraction), 64-byte range probing, and YouTube/Spotify playlist imports with IFrame failover.",
+        "Hardened with Helmet, rate limiting, NoSQL/XSS sanitization, SSRF validation, Redis caching, Swagger OpenAPI docs, Docker/Nginx configs, and an Expo 52 Web/Android player with Zustand persistence and offline caching."
       ]
     },
     {
