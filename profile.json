@@ -1,6 +1,6 @@
 {
   "name": "Sidharth T",
-  "headline": "Full-Stack Developer | Node.js · NestJS · Next.js · React · TypeScript",
+  "headline": "Full-Stack Developer | Node.js | NestJS | Next.js | React | TypeScript",
   "email": "sidhartht900@gmail.com",
   "phone": "+91 8848096746",
   "location": "Kannur, Kerala, India",
@@ -12,7 +12,7 @@
   "youtube": "https://youtube.com/@ImSidhartht",
   "education": [
     {
-      "qualification": "Higher Secondary Certificate (Plus Two) – Computer Science (CS)",
+      "qualification": "Higher Secondary Certificate (Plus Two) – Computer Science",
       "institution": "E.K. Nayanar Smaraka Government Higher Secondary School, Vengad",
       "board": "Kerala Board of Higher Secondary Examinations",
       "year": "2023",
@@ -45,26 +45,20 @@
     "Prisma",
     "Firebase",
     "REST API",
-    "API Integration",
-    "WhatsApp Automation",
     "WebSockets",
     "Socket.io",
     "LiveKit",
     "Redis",
-    "Testing",
     "Jest",
     "Vitest",
-    "Deployment",
     "Docker",
     "Nginx",
     "JWT",
     "Argon2id",
     "RBAC",
     "Groq AI",
-    "AI Agents",
-    "Agentic Coding",
     "MCP",
-    "LLM",
+    "Razorpay",
     "Cloudflare R2",
     "AWS",
     "GCP",
@@ -73,7 +67,7 @@
     "Tailwind CSS",
     "Git"
   ],
-  "summary": "Full-Stack Developer specializing in Node.js, NestJS, TypeScript, React/Next.js, and PostgreSQL/MongoDB/Redis architectures, with hands-on experience shipping multi-agent AI coding workflows, MCP/LLM integrations, automated WhatsApp/payment pipelines, and high-concurrency ACID systems.",
+  "summary": "Full-Stack Developer specializing in TypeScript, React, Next.js, and Node.js, with hands-on experience building secure B2B applications and backend APIs. Experienced in NestJS architecture, PostgreSQL, Redis, authentication, payment integrations, and automated testing across independent and collaborative cloud-deployed projects.",
   "skills": {
     "Languages": [
       "JavaScript (ES6+)",
@@ -86,143 +80,130 @@
     "Backend & APIs": [
       "Node.js",
       "NestJS",
-      "Express 5",
+      "Express.js",
       "REST APIs",
-      "Socket.io / WebSockets",
-      "Swagger (OpenAPI 3.1)"
-    ],
-    "AI & Agentic Coding": [
-      "AI Coding Agents",
-      "Multi-Agent Orchestration",
-      "MCP (Model Context Protocol)",
-      "Groq AI (Whisper / Llama Vision)",
-      "LLM Tool-Calling & JSON Schemas",
-      "Agentic Security & Build Pipelines"
+      "Socket.io",
+      "WebSockets",
+      "Swagger / OpenAPI"
     ],
     "Frontend & Mobile": [
-      "React 19",
-      "Next.js 15",
-      "React Native (Expo 52)",
+      "React",
+      "Next.js",
+      "React Native (Expo)",
       "Vite",
       "Tailwind CSS",
       "TanStack Query",
-      "Zustand",
-      "EJS"
+      "Zustand"
     ],
-    "Databases & ORM": [
-      "PostgreSQL (Neon / Advisory Locks)",
-      "MongoDB (GridFS)",
-      "Redis (Caching / JTI)",
-      "Prisma 6",
+    "Databases": [
+      "PostgreSQL",
+      "MongoDB",
+      "Redis",
       "MySQL",
-      "Firebase"
-    ],
-    "Integrations": [
-      "Razorpay (HMAC-SHA256)",
-      "Baileys WhatsApp API",
-      "Twilio",
-      "LiveKit",
-      "Nodemailer"
+      "Firebase",
+      "Prisma ORM"
     ],
     "Security": [
-      "JWT Rotation (60s Grace / Reuse Revocation)",
+      "JWT",
       "Argon2id",
-      "Multi-Tier RBAC",
-      "Helmet CSP / HSTS",
-      "SSRF Protections",
-      "Google OAuth 2.0"
+      "RBAC",
+      "Helmet CSP/HSTS",
+      "SSRF protection"
     ],
-    "Cloud & Tooling": [
-      "GCP",
+    "Integrations": [
+      "Razorpay",
+      "WhatsApp API",
+      "Twilio",
+      "LiveKit",
+      "Groq AI",
+      "Nodemailer"
+    ],
+    "Cloud & Tools": [
       "AWS",
+      "GCP",
+      "Docker",
       "Cloudflare R2",
       "Railway",
       "Vercel",
-      "Docker",
       "Nginx",
-      "Turborepo (pnpm)",
-      "Jest / Vitest",
       "Git",
+      "Jest",
+      "Vitest",
       "Postman",
       "Infisical"
     ]
   },
   "projects": [
     {
-      "title": "Speak & Shine — Baileys WhatsApp & Groq AI Fluency Lab",
-      "tagline": "Lead Full-Stack Architect: Express 5, Groq AI, LiveKit, Baileys WhatsApp & MCP Tooling",
+      "title": "QuickBite — Multi-Portal Restaurant Discovery & Pre-Booking Platform",
+      "tagline": "In Development · Private Repository: Next.js Portals, Modular NestJS API & 36-Model Schema",
+      "techStack": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "NestJS",
+        "PostgreSQL",
+        "Prisma",
+        "Redis",
+        "Turborepo"
+      ],
+      "liveUrl": "",
+      "liveNote": "In Development",
+      "githubUrl": "",
+      "repoNote": "Private Repository",
+      "bulletPoints": [
+        "Independently developed a Turborepo monorepo containing Next.js portals for Admin, Owner, and Outlet roles, backed by a modular NestJS API and a 36-model PostgreSQL/Prisma schema.",
+        "Implemented layered authentication, authorization, tenant isolation, Redis-backed token revocation, and PostgreSQL advisory locks for conflict-safe booking workflows; validated security controls through 57 passing Jest tests across nine suites (in active development)."
+      ]
+    },
+    {
+      "title": "Speak & Shine — AI-Powered Speaking Practice Platform",
+      "tagline": "Lead Full-Stack Architecture across Six Contributors: WhatsApp Automation, LiveKit & Groq AI",
       "techStack": [
         "Node.js",
-        "Express 5",
+        "Express.js",
         "React",
         "MongoDB",
         "Redis",
         "Socket.io",
         "LiveKit",
-        "Baileys WhatsApp",
+        "WhatsApp API",
         "Groq AI",
-        "MCP / OpenAPI 3.1",
-        "Cloudflare R2",
-        "Docker / Nginx"
+        "Cloudflare R2"
       ],
       "liveUrl": "https://speak-shine.sidhartht.online",
       "githubUrl": "https://github.com/SidharthT-TechExpert/Speak-Shine-",
       "bulletPoints": [
-        "Lead Full-Stack Architect across a 6-contributor platform building Express 5 async video queues, Baileys WhatsApp daily IST prompt crons, LiveKit trainer rooms, Socket.io chat, Groq Whisper/Llama Vision scoring, and MCP/OpenAPI 3.1 tooling.",
-        "Reduced server memory usage by 93% via client-side 12-frame Canvas extraction with perceptual hashing and SHA-256 content verification, paired with Cloudflare R2 8 KiB range magic-byte checks, SSRF allowlists, and presigned uploads.",
-        "Secured endpoints with Argon2, 60s JWT refresh-grace and reuse revocation, 5-role RBAC, Razorpay HMAC webhooks, Redis 7-day caching, Docker/Nginx deployment, and 189 passing Vitest automated tests (23/23 suites)."
+        "Led full-stack architecture across a six-contributor platform integrating WhatsApp automation, asynchronous video-processing workflows, LiveKit trainer rooms, Socket.io communication, Groq AI fluency feedback, and MCP tooling.",
+        "Reduced reported server memory usage by 93% through client-side video-frame extraction, SHA-256 content verification, SSRF protections, and Cloudflare R2 presigned upload workflows; validated core logic across 189 passing Vitest tests."
       ]
     },
     {
-      "title": "HireD TMS (BuildMatrix) — B2B Fleet Dispatch & Billing Platform (Team Lead)",
-      "tagline": "Team Lead · 5-Member Team: 4 Monorepo Apps, 15-Module NestJS API, 174 Routes & 37 Migrations",
+      "title": "HireD TMS (BuildMatrix) — B2B Fleet Dispatch & Billing Platform",
+      "tagline": "Team Lead · Five-Member Engineering Team: 15-Module NestJS API, 174 Endpoints & 37 Migrations",
       "techStack": [
         "TypeScript",
         "NestJS",
         "PostgreSQL",
-        "React 19",
+        "React",
         "Expo",
         "Tailwind CSS",
         "Cloudflare R2"
       ],
       "liveUrl": "",
-      "liveNote": "Team Lead · 5-Member Team · Live N/A",
+      "liveNote": "Team Lead · Five-Member Engineering Team",
       "githubUrl": "https://github.com/Buildathon-HireD-Brototype-2026/BuildMatrix",
       "bulletPoints": [
-        "Served as Team Lead for a 5-member engineering team, owning API architecture and delivery across 4 monorepo apps: a 15-module NestJS API (174 endpoints, 37 PostgreSQL migrations), 15-page Admin Portal, B2B Portal, and Expo Driver App.",
-        "Engineered PostgreSQL row-level FOR UPDATE transactions so OTP-verified trip closure, payroll creation, and driver wallet credits commit or roll back atomically, alongside dual-admin GST invoicing, financial PII sanitization, and R2 magic-byte KYC uploads.",
-        "Implemented Argon2id, dual-mode SHA-256 rotating refresh tokens (HttpOnly cookies + Expo SecureStore), and 3-role RBAC; verified with 558 automated Jest backend tests passing (41/41 suites), 57 driver-app tests, and 6 b2b-portal test scripts."
+        "Led a five-member engineering team developing a multi-client transportation platform, contributing to a 15-module NestJS API with 174 endpoints and 37 PostgreSQL migrations, alongside Admin, B2B, and Expo Driver applications.",
+        "Implemented PostgreSQL transactional workflows for OTP-verified trip closure, payroll generation, and driver wallet credits, alongside dual-admin invoice approval, secure KYC uploads, and 558 passing Jest backend tests."
       ]
     },
     {
-      "title": "QuickBite — Multi-Portal Restaurant Discovery & Pre-Booking Platform (WIP)",
-      "tagline": "Independent Flagship (In Development): Turborepo, Next.js 15, NestJS 11 & 36-Model Prisma Schema",
-      "techStack": [
-        "Next.js 15",
-        "React 19",
-        "TypeScript",
-        "NestJS 11",
-        "PostgreSQL",
-        "Prisma 6",
-        "Redis",
-        "Turborepo (pnpm)"
-      ],
-      "liveUrl": "https://qickbite.com",
-      "liveNote": "In Development (WIP)",
-      "githubUrl": "",
-      "repoNote": "Private Repo (WIP)",
-      "bulletPoints": [
-        "Independently developed a Turborepo monorepo featuring Next.js 15 portals for Admin, Owner, and Outlet roles, backed by a modular NestJS 11 API and a 36-model PostgreSQL/Prisma 6 schema.",
-        "Implemented layered request protection with rate limiting, JWT authentication, role-based authorization, tenant isolation, and Redis-backed token revocation, verified by 57 automated Jest security tests passing across 9/9 suites.",
-        "Designed PostgreSQL transaction-level advisory locks to prevent conflicting table-slot bookings, alongside HMAC-SHA256-signed digital VIP passes, SVG floor-plan review, and R2 KYC verification (actively wiring billing and payment modules)."
-      ]
-    },
-    {
-      "title": "Electro — Solo Full-Stack E-Commerce & Payment Platform",
-      "tagline": "Solo-Built Storefront & Admin Engine: Atomic Stock Holds, Razorpay HMAC Refunds & Reports (GCP)",
+      "title": "Electro — E-Commerce & Payment Platform",
+      "tagline": "Independent Full-Stack Storefront & Admin Operations (GCP)",
       "techStack": [
         "Node.js",
-        "Express 5",
+        "Express.js",
         "MongoDB",
         "Redis",
         "EJS",
@@ -234,48 +215,47 @@
       "liveUrl": "https://electro.sidhartht.online",
       "githubUrl": "https://github.com/SidharthT-TechExpert/Electro.V2",
       "bulletPoints": [
-        "Solo-built an Express 5 / MongoDB / Redis e-commerce storefront and admin platform implementing atomic inventory reservation for multi-variant products with 15-minute timed checkout holds, automated 1-minute expiry release, and real-time Socket.io stock sync.",
-        "Integrated Razorpay HMAC-SHA256 payment verification with automatic refunds on expired captures, proportional partial-return coupon and delivery refund calculations, referral wallet credits, magic-byte Cloudinary uploads, and PDF/Excel admin reports on GCP."
+        "Independently built a full-stack e-commerce platform with multi-variant inventory management, Redis-backed 15-minute checkout reservations, automated expiry handling, and real-time stock synchronization using Socket.io.",
+        "Integrated Razorpay payment-signature verification with automatic refund handling on expired captures, proportional partial-refund calculations, referral wallet credits, and administrative reporting with PDF and Excel exports on GCP."
       ]
     },
     {
-      "title": "Doka (Doga) — GridFS HTTP 206 Audio Streaming & Expo 52 App",
-      "tagline": "Solo-Built Streaming Backend & Mobile Client: NestJS 10 Byte-Range Proxy, GridFS & Expo 52",
+      "title": "Doka (Doga) — GridFS HTTP 206 Audio Streaming & Mobile App",
+      "tagline": "Independent Cross-Platform Audio Streaming Backend & Expo Client",
       "techStack": [
         "TypeScript",
-        "NestJS 10",
+        "NestJS",
         "MongoDB",
         "GridFS",
         "Redis",
-        "Expo 52",
+        "Expo",
         "Zustand",
-        "Docker",
-        "Swagger"
+        "Docker"
       ],
       "liveUrl": "https://doga.sidhartht.online",
       "githubUrl": "https://github.com/SidharthT-TechExpert/Doka-",
       "bulletPoints": [
-        "Solo-built a NestJS 10 HTTP 206/HEAD/416 byte-range streaming backend, MongoDB GridFS audio/video ingestion (50 MB allowlist and ffmpeg AAC extraction), 64-byte range probing, and YouTube/Spotify playlist imports with IFrame failover.",
-        "Hardened with Helmet, rate limiting, NoSQL/XSS sanitization, SSRF validation, Redis caching, Swagger OpenAPI docs, Docker/Nginx configs, and an Expo 52 Web/Android player with Zustand persistence and offline caching."
+        "Independently built a NestJS HTTP 206 byte-range audio streaming backend, MongoDB GridFS media ingestion, YouTube and Spotify playlist imports, and an Expo Web/Android client.",
+        "Hardened with Helmet, rate limiting, NoSQL/XSS sanitization, SSRF protections, Redis caching, Swagger docs, and Docker/Nginx deployment."
       ]
     },
     {
-      "title": "Attendance Tracker — Session Reporting & Admin Student Roster (5-Contributor Team)",
-      "tagline": "v1 Creator (Vite + Firebase) & Repo Maintainer (Express 5 + MongoDB v2 Rewrite)",
+      "title": "Attendance Tracker — Session Reporting & Admin Student Roster",
+      "tagline": "Five-Contributor Team Project (v1 Creator & Repository Maintainer)",
       "techStack": [
         "Node.js",
-        "Express 5",
+        "Express.js",
         "MongoDB",
         "Cloudinary",
-        "Firebase (v1)",
+        "Firebase",
         "Vite"
       ],
       "liveUrl": "",
-      "liveNote": "Repo & Walkthrough Available",
+      "liveNote": "Repository & Walkthrough Available",
       "githubUrl": "https://github.com/SidharthT-TechExpert/attendance-trackers",
       "demoUrl": "https://youtu.be/tnSD40zyTc0",
       "bulletPoints": [
-        "Created the original v1 Vite/Firebase attendance platform (admin, batch, and printable session views) and maintained PR merges (including v2 Express 5 + MongoDB + Cloudinary CSV streaming rewrite)."
+        "Created the initial Vite/Firebase attendance tracker (admin, batch, and printable session views) and maintained collaborative PR merges across the five-contributor repository."
       ]
     }
   ]
