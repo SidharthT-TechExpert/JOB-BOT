@@ -28,11 +28,11 @@ const { generateDashboardClientScript } = require('./lib/dashboardCrm');
 
 async function main() {
   console.log('====================================================');
-  console.log('🚀 AI JOB CO-PILOT: FULL STACK · NODE.JS · REACT');
+  console.log('🚀 AI JOB CO-PILOT: FULL STACK · NODE.JS · NEXT.JS · AI AGENTS');
   console.log('🎯 Target Roles (₹7–10 LPA | Goal: 5 Quality Apps/Day):');
   console.log('   • Full Stack Developer / Software Engineer – Full Stack');
   console.log('   • Node.js Developer & Backend Developer');
-  console.log('   • React Developer');
+  console.log('   • React / Next.js Developer & AI / Agentic Systems');
   console.log('🌐 Platforms: LinkedIn, Naukri, Wellfound, Indeed, YC & Infopark');
   console.log('====================================================\n');
 
@@ -140,7 +140,7 @@ async function main() {
         roleCategory: 'Full Stack Developer',
         remote: true,
         atsScore: 95,
-        description: 'Full Stack Developer building React, Node.js, NestJS, MongoDB, PostgreSQL, Redis applications'
+        description: 'Full Stack Developer building React 19, Next.js 15, Node.js, NestJS, PostgreSQL, MongoDB, Redis, AI Agents, and MCP systems'
       }
     },
     {
@@ -152,7 +152,7 @@ async function main() {
         roleCategory: 'Backend Developer',
         remote: true,
         atsScore: 95,
-        description: 'Backend Engineer building Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Redis, REST APIs, e-commerce payment and inventory systems'
+        description: 'Backend Engineer building Node.js, TypeScript, NestJS, Express 5, PostgreSQL, MongoDB, Redis, REST APIs, e-commerce payment and inventory systems'
       }
     },
     {
@@ -164,7 +164,7 @@ async function main() {
         roleCategory: 'Full Stack Developer',
         remote: true,
         atsScore: 95,
-        description: 'Full Stack Developer building React, Node.js, NestJS, MongoDB, PostgreSQL, Redis applications'
+        description: 'Full Stack Developer building React 19, Next.js 15, Node.js, NestJS, PostgreSQL, MongoDB, Redis, AI Agents, and MCP systems'
       }
     },
     {
@@ -176,7 +176,7 @@ async function main() {
         roleCategory: 'Backend Developer',
         remote: true,
         atsScore: 95,
-        description: 'Backend Engineer building Node.js, TypeScript, NestJS, PostgreSQL, MongoDB, Redis, REST APIs, e-commerce payment and inventory systems'
+        description: 'Backend Engineer building Node.js, TypeScript, NestJS, Express 5, PostgreSQL, MongoDB, Redis, REST APIs, e-commerce payment and inventory systems'
       }
     }
   ];
