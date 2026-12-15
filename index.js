@@ -19,6 +19,7 @@ const { shortlistTopJobs } = require('./lib/matcher');
 const { buildAtsResumeWithReport } = require('./lib/resumeBuilder');
 const { generateColdPitch, generateRemoteEligibilityInquiry } = require('./lib/coverLetterBuilder');
 const { compileAllResumes } = require('./lib/pdfCompiler');
+const { generateResumeDocx } = require('./lib/docxBuilder');
 const { generateDeepTailoring } = require('./lib/groqTailor');
 const { generateRecruiterOutreach, generatePlatformLinks } = require('./lib/recruiterFinder');
 const { sendTelegramAlert } = require('./lib/notifier');
@@ -69,7 +70,7 @@ async function main() {
 
   // Remove stale resumes from previous runs so output/resumes stays clean
   for (const entry of fs.readdirSync(resumesDir, { withFileTypes: true })) {
-    if (entry.isFile() && (entry.name.endsWith('.html') || entry.name.endsWith('.pdf'))) {
+    if (entry.isFile() && (entry.name.endsWith('.html') || entry.name.endsWith('.pdf') || entry.name.endsWith('.docx'))) {
       fs.unlinkSync(path.join(resumesDir, entry.name));
     }
   }
@@ -87,6 +88,7 @@ async function main() {
     const resumeBaseName = `Resume_${(profile.name || 'Candidate').replace(/\s+/g, '_')}_${safeCompany}`;
     const resumeHtmlPath = path.join(resumesDir, `${resumeBaseName}.html`);
     const resumePdfPath = path.join(resumesDir, `${resumeBaseName}.pdf`);
+    const resumeDocxPath = path.join(resumesDir, `${resumeBaseName}.docx`);
 
     if (idx > 0 && process.env.GROQ_API_KEY) {
       await new Promise(r => setTimeout(r, 700));
@@ -99,11 +101,13 @@ async function main() {
       lastGroqError = aiTailoring.groqError;
     }
 
-    const { html: resumeHtml, atsReport } = buildAtsResumeWithReport(profile, job, {
+    const atsData = buildAtsResumeWithReport(profile, job, {
       layout: 'one-page',
       customSummary: aiTailoring && aiTailoring.resumeSummary
     });
+    const { html: resumeHtml, atsReport } = atsData;
     fs.writeFileSync(resumeHtmlPath, resumeHtml, 'utf8');
+    generateResumeDocx(profile, job, atsData, resumeDocxPath);
     resumeBatch.push({ htmlPath: resumeHtmlPath, pdfPath: resumePdfPath });
 
     const coldPitch = (aiTailoring && aiTailoring.coldPitch) || generateColdPitch(profile, job);
@@ -117,6 +121,7 @@ async function main() {
       atsReport,
       resumeHtmlFilename: `resumes/${resumeBaseName}.html`,
       resumePdfFilename: `resumes/${resumeBaseName}.pdf`,
+      resumeDocxFilename: `resumes/${resumeBaseName}.docx`,
       coldPitch,
       remoteInquiry,
       aiTailoring,
@@ -184,12 +189,15 @@ async function main() {
   for (const master of masterRoles) {
     const htmlPath = path.join(resumesDir, `${master.name}.html`);
     const pdfPath = path.join(resumesDir, `${master.name}.pdf`);
-    fs.writeFileSync(htmlPath, buildAtsResumeWithReport(profile, master.job, { layout: master.layout }).html, 'utf8');
+    const docxPath = path.join(resumesDir, `${master.name}.docx`);
+    const masterAtsData = buildAtsResumeWithReport(profile, master.job, { layout: master.layout });
+    fs.writeFileSync(htmlPath, masterAtsData.html, 'utf8');
+    generateResumeDocx(profile, master.job, masterAtsData, docxPath);
     resumeBatch.push({ htmlPath, pdfPath });
   }
 
   const compiledPdfs = await compileAllResumes(resumeBatch);
-  console.log(`📄 Compiled ${compiledPdfs.length}/${resumeBatch.length} A4 PDF resumes.`);
+  console.log(`📄 Compiled ${compiledPdfs.length}/${resumeBatch.length} A4 PDF + DOCX resumes.`);
 
   fs.writeFileSync(
     path.join(outputDir, 'top10_jobs.json'),
@@ -316,6 +324,7 @@ function generateKanbanDashboard(profile, jobs) {
         <button type="button" class="btn btn-primary" data-action="resume" data-index="${i}">
           📄 View Resume & PDF
         </button>
+        ${j.resumeDocxFilename ? `<a class="btn btn-apply" href="${escapeHtml(j.resumeDocxFilename)}" download>📝 Editable DOCX</a>` : ''}
         <a class="btn btn-apply" href="${safeUrl}" target="_blank" rel="noopener noreferrer">🔗 ${j.discussionUrl ? 'Company / Apply Page' : 'Open Job Link'}</a>
         ${safeMailtoUrl ? `<a class="btn btn-primary" style="background:#047857;" href="${safeMailtoUrl}">📧 Email Apply (${escapeHtml(j.applyEmail)})</a>` : ''}
         <a class="btn btn-linkedin" href="${safeRecruiterUrl}" target="_blank" rel="noopener noreferrer">🔎 Recruiter</a>
